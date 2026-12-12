@@ -1,0 +1,29 @@
+{
+  "attempt": 1,
+  "task_commit": "66643c7c80fc89395ef9d653360dac43ea782f59",
+  "mode": "captured full-workspace replay through Harbor standard verifier; not a new model generation",
+  "reward": 1.0,
+  "behavior": {
+    "reward": 1,
+    "status": "passed",
+    "passed": 28,
+    "executed": 28,
+    "total": 28
+  },
+  "upstream": {
+    "name": "vitest tests",
+    "tests": "238",
+    "failures": "0",
+    "errors": "0",
+    "time": "5.869425544"
+  },
+  "independent_challenge": {
+    "variants": 2,
+    "status": "passed",
+    "scored": false
+  },
+  "all_input_hashes_unchanged": true,
+  "complete_ide_trajectory_available": false,
+  "review_status": "provisional; full trajectory and initial independent semantic review not available",
+  "attempt_2": "not started by reviewer"
+}
