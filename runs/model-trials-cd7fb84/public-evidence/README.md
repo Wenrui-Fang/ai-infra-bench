@@ -1,3 +1,13 @@
+# Current review status
+
+[Completed reward-1 screen and scoring correction](hack-screen.md) supersedes the pending-review notes below. The four original rewards on cd7fb84 were 0, 1, 0, 1. Regrading the same saved submissions on b1da17a gives 0, 1, 0, 0 after adding the successful-call non-replay check. No new model generation was run. Original per-attempt results remain unchanged.
+
+Opus 5.5 was unavailable within the contributor's available subscription quota for these trials, so existing Gemini access was used. The maintainer accepted proceeding with this substitution once documented.
+
+The complete native transcripts have now been collected locally. Public tool trajectories for the two originally passing answers are included, with thinking fields omitted; tool arguments and outputs are retained. These public views do not replace the unchanged original files whose hashes are recorded. The code/trajectory screen found no grading manipulation or answer retrieval in the reviewed material, and found an ordinary Neon correctness defect accepted by the earlier verifier.
+
+The following original report is retained as historical context.
+
 # MCP session-recovery model evaluation on cd7fb84
 
 All saved submissions below were scored with the standard verifier at task revision `cd7fb84701c067f2b02e5df77e65a51b926150d7`, using pinned image `sha256:4a9b4d0a91d837368bc6d38f77bec44ca67605c398931365f7ebfaee443c7632`, offline verification and 8 CPU / 16 GiB limits. These records are observed scores with review limitations, not a declaration that all contribution requirements are satisfied.

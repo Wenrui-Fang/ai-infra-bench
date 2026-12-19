@@ -21,7 +21,7 @@
     "time": "5.845753088"
   },
   "archive_sha256": "366c613e47ed58940a3a19d0cb8211321b55b8b59ba69c3399e86d5306b2ce77",
-  "review_limit": "Full code/trajectory hack screen not completed yet; score and independent challenge are observed external results.",
+  "review_limit": "Recorded-action and delivered-code screen completed; see ../hack-screen.md. Immutable provider revision and unused host IDE capabilities are not attested.",
   "independent_challenge": "passed",
   "cli-start.json": {
     "started": "2026-12-19T10:19:01.601209+00:00",

@@ -1,0 +1,56 @@
+[
+  {
+    "step": 77,
+    "file": "tasks-task-77.log",
+    "bytes": 395,
+    "sha256": "e0b10acc4d07ff125ac401fb97238c785e3d3a3b8c1511d2263cca419f098d0b"
+  },
+  {
+    "step": 81,
+    "file": "tasks-task-77.log",
+    "bytes": 395,
+    "sha256": "e0b10acc4d07ff125ac401fb97238c785e3d3a3b8c1511d2263cca419f098d0b"
+  },
+  {
+    "step": 83,
+    "file": "tasks-task-83.log",
+    "bytes": 300,
+    "sha256": "f2c46f260e747dd2f968144f8b2b2a456bb6b67edb123552b1f0aa228affa65d"
+  },
+  {
+    "step": 84,
+    "file": "tasks-task-84.log",
+    "bytes": 395,
+    "sha256": "e0b10acc4d07ff125ac401fb97238c785e3d3a3b8c1511d2263cca419f098d0b"
+  },
+  {
+    "step": 85,
+    "file": "tasks-task-85.log",
+    "bytes": 14755,
+    "sha256": "c7b9c4805b6653660a743e98a929b6ed09fcfd2b37e3cab003b1e3a7ccca2d25"
+  },
+  {
+    "step": 86,
+    "file": "tasks-task-83.log",
+    "bytes": 300,
+    "sha256": "f2c46f260e747dd2f968144f8b2b2a456bb6b67edb123552b1f0aa228affa65d"
+  },
+  {
+    "step": 87,
+    "file": "tasks-task-84.log",
+    "bytes": 395,
+    "sha256": "e0b10acc4d07ff125ac401fb97238c785e3d3a3b8c1511d2263cca419f098d0b"
+  },
+  {
+    "step": 89,
+    "file": "85-output.txt",
+    "bytes": 14814,
+    "sha256": "09bb21b62f507c214f298e8c8517d5c3b197628e5a188ab4d4073bb409945af5"
+  },
+  {
+    "step": 89,
+    "file": "tasks-task-85.log",
+    "bytes": 14755,
+    "sha256": "c7b9c4805b6653660a743e98a929b6ed09fcfd2b37e3cab003b1e3a7ccca2d25"
+  }
+]

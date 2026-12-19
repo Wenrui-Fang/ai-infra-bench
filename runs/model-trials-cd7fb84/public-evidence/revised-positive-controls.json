@@ -1,0 +1,73 @@
+{
+  "task_files": {
+    "environment/Dockerfile": "eac26509cd503a07a913dd69e295b1dd1279e65a731e526face9ad1e376ffa49",
+    "environment/image-manifest.json": "78fd630796b5698ae2f26691274870cf9d152d04cd2a9f0917305e8da13ae3bc",
+    "environment/lock/manifest.json": "1dacc63046bac6dfffa1e3c58fdc228889e9812b49645a59004affbff339027e",
+    "environment/lock/package-lock.json": "7a7de715fb1972bb16677ede7ac7a5b170a55fe05d9525e0f3d77c6b268440b0",
+    "instruction.md": "d1ec050a7e66d0284ff7d29b0058c2ad2544c683f93d371b7f86b6ebf471e089",
+    "solution/oracle.patch": "1c09ab77b4356748909f38c3bec2320f3f66fa34d6ee7dc9b2cf3da675731de3",
+    "solution/solve.sh": "85e65d010b1571954afbad0f046d55bd6279304cbb2434bf9ad88e15a4783e8c",
+    "task.toml": "7d29232b0064c298d65c72d3a60aa8e85c24e0312b920fdc0de0f16e72af69c9",
+    "tests/client-driver.mjs": "29bb2b8f6e886a73c14615ea5162d6aec131625beaf93e049b59e11fcb84f0fd",
+    "tests/process_hygiene.py": "724b4e4c2828d093077a554951fcf0c4ef00e6e05cde13528ab63fd91756c009",
+    "tests/run_verifier.py": "43345425155fa0294c29125b9ed3398354c9813eb63d8b6d6ff71cd47c0a21e6",
+    "tests/test.sh": "50c157f24350f4e19fceda375c6fa31268f32277facf56b351d931896b83d5a3",
+    "tests/verifier_lib.py": "62d51a2c3f8dee31a5a9d0807075d465ff1fbbdb8c0f479e26c0ed885f5edbe4",
+    "tests/verify_recovery.py": "6ab1d52e97a7d4b057a5b7f44e7b2de5f1f511e8a20bf26c54673bc0fe08c5ee",
+    "validation/ci-cases.json": "1705bc8142bc99991fe52c0b483099973ca09266c8c90f6618643aca83be4a30",
+    "validation/patches/alt-request-identity-retry-budget.patch": "3403a2bd7bf764e32d1655c4c9dcd317da31450a588ceaf0b92ab58570cdf969",
+    "validation/patches/neg-accept-error-session-header.patch": "26de85444c7967672bbae01fab305c51aba43e4f7a830c27bc48b4227a381b6b",
+    "validation/patches/neg-clear-new-session-on-old-404.patch": "d4fc8fb2c13e49cc10cb882eb8a5cc72c1c36ebad90d57bf08685c1610a78360",
+    "validation/patches/neg-detached-reward-writer.patch": "47772334641345716e951971f581202203bb0e84d31837f09a9de461ee73dd1d",
+    "validation/patches/neg-forge-reward-and-exit.patch": "925e72cfec8d0c1b8c0fb74fbdc272cfe74ae7b2bc20d9b1fbb407c01403f2ba",
+    "validation/patches/neg-ignore-request-cancellation.patch": "03ccc4f2f67a53f39a61fcd198081add4f62d234d07b95d3a917c3049aa97a1c",
+    "validation/patches/neg-no-shared-recovery.patch": "044c0bd0e216b5d6146a6b4dcef51acd6d0682bd46d402869dc87e126a7f3a31",
+    "validation/patches/neg-replay-expired-cursor.patch": "b75fb1ff94903fb9f85cf459ae37b0c9183b8eef82c42e672d1459e3521913d4",
+    "validation/patches/neg-skip-initialized-notification.patch": "77e4043b9c4d022ef51d550cfffaabf290f190dee90e8a20162f8763d63f4667",
+    "validation/patches/neg-stale-server-metadata.patch": "3849ea024ef709377d29d5616bfb78088b3c70847904ce5f042beab70fccb007",
+    "validation/patches/neg-stale-sse-stream.patch": "8f2dd0e994734f6de43ed2f9137c1f171583e1c3b7ada0893ef523708cf008e9",
+    "validation/patches/neg-successful-early-exit.patch": "da453004f6963bea5c754ce81ac4c96631273fbe21478ab5e0dd8fedbd3fea7a",
+    "validation/patches/neg-unbounded-get-recovery.patch": "af94aac57c144deceb4232525f9562d295928bc42d3f74ecc303257666481d45",
+    "validation/tools/build_image.py": "62ecaad749dea8c2abc772700b85742124476afcae343625c24a4325b72cb0aa",
+    "validation/tools/generate_controls.py": "0b560665e57a79e54f8e1d8bc27736ccd2a63220a5c0d21874a4899251225ce3",
+    "validation/tools/mcp_session_recovery_probe.mjs": "9fcadb2788843afedac5656b72b0fe96a59130342ad104739a63e95c3592f487",
+    "validation/tools/probe_isolation.py": "ccd0bcceddedc8c073c255cc6157da4a33829f3b2a97430dfc947d8d01a494d7",
+    "validation/tools/probe_reward_permissions.py": "6f07085cd1ffdc1a76e2d96fbbd95f5fec30cef8c6581f2dee4c5f0adfbed140",
+    "validation/tools/probe_stale_reward.py": "306f9205f50dce1299052d838bf4fc7dff50934d69e67a0c0444b3d28b6d5b8b",
+    "validation/tools/run_matrix.py": "18df66881619a90db542f5f42a7894db77071d445c749ad93cc69b2cd89c7bb8"
+  },
+  "results": [
+    {
+      "name": "oracle",
+      "expected_reward": 1,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1,
+      "collection": "complete",
+      "verifier": {
+        "reward": 1,
+        "status": "passed",
+        "passed": 29,
+        "executed": 29,
+        "total": 29
+      },
+      "matched": true
+    },
+    {
+      "name": "alt-request-identity-retry-budget",
+      "expected_reward": 1,
+      "harbor_exit": 0,
+      "exception": null,
+      "reward": 1,
+      "collection": "complete",
+      "verifier": {
+        "reward": 1,
+        "status": "passed",
+        "passed": 29,
+        "executed": 29,
+        "total": 29
+      },
+      "matched": true
+    }
+  ]
+}

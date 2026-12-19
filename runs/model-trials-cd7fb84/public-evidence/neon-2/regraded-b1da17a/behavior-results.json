@@ -1,0 +1,25 @@
+{
+  "results": [
+    {
+      "name": "recover_and_refresh_metadata",
+      "passed": true
+    },
+    {
+      "name": "concurrent_failures_and_queued_call",
+      "passed": true
+    },
+    {
+      "name": "delayed_old_404",
+      "passed": true
+    },
+    {
+      "name": "delayed_old_session_header",
+      "passed": true
+    },
+    {
+      "name": "delayed_success_is_not_replayed",
+      "passed": false,
+      "error": "Traceback (most recent call last):\n  File \"/tests/verify_recovery.py\", line 630, in main\n    case(h)\n  File \"/tests/verify_recovery.py\", line 380, in delayed_success_is_not_replayed\n    h.good_result(h.receive(old), label)\n  File \"/tests/verify_recovery.py\", line 253, in good_result\n    check(self.state.executions.count(label) == 1, 'tool did not execute exactly once at server')\n  File \"/tests/verify_recovery.py\", line 25, in check\n    raise AssertionError(message)\nAssertionError: tool did not execute exactly once at server\n"
+    }
+  ]
+}

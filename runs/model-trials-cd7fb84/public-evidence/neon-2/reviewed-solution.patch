@@ -1,0 +1,1186 @@
+diff --git a/docs/client.md b/docs/client.md
+index 8f1c6532736e7a2e394ca73d0e83d8d4e8303d7f..230780e530c01a408ba136e53e7ec93c9db4bf1a 100644
+--- a/docs/client.md
++++ b/docs/client.md
+@@ -38,6 +38,32 @@ Runnable example:
+ 
+ - [`streamableHttpWithSseFallbackClient.ts`](../src/examples/client/streamableHttpWithSseFallbackClient.ts)
+ 
++## Streamable HTTP session recovery
++
++When a `Client` is connected to a stateful server via `StreamableHTTPClientTransport`, the server may restart or evict the session and start returning HTTP `404` for requests sent with the old `MCP-Session-Id` header. The client recovers automatically without requiring an
++application reconnect loop or any extra configuration:
++
++- **Automatic re-initialization**: A session-bound HTTP `404` on a `POST` or standalone SSE `GET` invalidates the expired session, stops its SSE stream and reconnection timers, and establishes a fresh session by sending `initialize` (without the old session ID or protocol
++  version), validating the result, updating `getServerVersion()`, `getServerCapabilities()`, `getInstructions()`, and the negotiated protocol version, and sending `notifications/initialized` before new application messages are sent.
++- **Single transparent retry for ordinary requests**: Ordinary JSON-RPC requests (such as `callTool`, `listTools`, `readResource`, `ping`) rejected with that session-bound `404` are transparently retried at most once in the replacement session, preserving method, parameters,
++  request/response correlation, and transport HTTP settings (`requestInit`, headers, custom `fetch`, OAuth `authProvider`). If the retry itself receives `404`, the error is surfaced without starting another recovery for that request.
++- **Concurrency and stale responses**: Concurrent `404` failures for the same expired session share a single recovery handshake, and new calls arriving while recovery is in progress wait for its outcome. Delayed `404` responses, `MCP-Session-Id` headers, or SSE/JSON messages from
++  an invalidated session are ignored and cannot overwrite or leak into the replacement session.
++- **Cancellation, timeouts, and close**: Per-request `AbortSignal` and `timeout` / `maxTotalTimeout` options remain active while waiting for recovery; cancelling or timing out one caller rejects that caller without retrying it and without cancelling recovery for other callers.
++  Calling `client.close()` during recovery settles pending calls, aborts recovery and SSE activity, and prevents later retries or reconnection.
++- **Standalone SSE stream**: On session expiry, the old standalone SSE stream and its `Last-Event-ID` resumption state are discarded, and the replacement stream opens with the new session ID and no `Last-Event-ID`. At most one automatic recovery is permitted for consecutive
++  standalone `GET` `404` responses; if the replacement `GET` is refused again with `404`, the failure is reported through `onerror` instead of looping. `GET` `405` continues to be accepted as a server without a standalone SSE stream.
++
++### Recovery limits
++
++- **Session-bound continuations and one-way messages are not replayed**: Cursor-bearing pagination requests (requests with `params.cursor`), notifications, JSON-RPC responses to server-initiated requests, and stream resumptions (`resumptionToken`) refer to the expired session and
++  are never replayed into the replacement session. Expired pagination requests fail so callers can restart pagination from the beginning; recovery still runs so subsequent calls succeed.
++- **Server-side session state is not restored**: Resource subscriptions and other server-side session state established before expiry are not automatically re-created.
++- **Only session-bound 404 triggers recovery**: Requests sent without a session ID (including stateless servers or a failed initial `initialize` handshake), other HTTP status codes, JSON-RPC errors, and network failures do not trigger session recovery or replay requests. If
++  `initialize` or `notifications/initialized` fails during recovery, waiting calls reject with that error.
++- **Direct transport usage without `Client`**: Using `StreamableHTTPClientTransport` directly without a `Client` owner clears the rejected `sessionId` and reports the `404` error (`SessionExpiredError`, a subclass of `StreamableHTTPError`) without attempting to negotiate
++  `initialize` on its own.
++
+ ## OAuth client authentication helpers
+ 
+ For OAuth-secured MCP servers, the client `auth` module exposes:
+diff --git a/src/client/index.ts b/src/client/index.ts
+index 03a6b40b5c47ec9cc6296e9633f9fbdc905d47b0..1d375b5e8e9ea10574d06bec1567c29102e0c321 100644
+--- a/src/client/index.ts
++++ b/src/client/index.ts
+@@ -1,5 +1,12 @@
+-import { mergeCapabilities, Protocol, type ProtocolOptions, type RequestOptions } from '../shared/protocol.js';
+-import type { Transport } from '../shared/transport.js';
++import {
++    DEFAULT_REQUEST_TIMEOUT_MSEC,
++    mergeCapabilities,
++    Protocol,
++    type NotificationOptions,
++    type ProtocolOptions,
++    type RequestOptions
++} from '../shared/protocol.js';
++import { isSessionExpiredError, SUPPRESS_SESSION_RECOVERY, type Transport, type TransportSendOptions } from '../shared/transport.js';
+ 
+ import {
+     type CallToolRequest,
+@@ -55,6 +62,7 @@ import { AjvJsonSchemaValidator } from '../validation/ajv-provider.js';
+ import type { JsonSchemaType, JsonSchemaValidator, jsonSchemaValidator } from '../validation/types.js';
+ import {
+     AnyObjectSchema,
++    AnySchema,
+     SchemaOutput,
+     getObjectShape,
+     isZ4Schema,
+@@ -247,6 +255,10 @@ export class Client<
+     private _experimental?: { tasks: ExperimentalClientTasks<RequestT, NotificationT, ResultT> };
+     private _listChangedDebounceTimers: Map<string, ReturnType<typeof setTimeout>> = new Map();
+     private _pendingListChangedConfig?: ListChangedHandlers;
++    private _recoveryPromise?: Promise<void>;
++    private _recoveredEpochs: Set<number> = new Set();
++    private _closed = false;
++    private _closeAbortController: AbortController = new AbortController();
+ 
+     /**
+      * Initializes this client with the given name and version information.
+@@ -482,54 +494,384 @@ export class Client<
+ 
+     override async connect(transport: Transport, options?: RequestOptions): Promise<void> {
+         await super.connect(transport);
++        this._closed = false;
++        this._recoveryPromise = undefined;
++        this._recoveredEpochs.clear();
++        this._closeAbortController = new AbortController();
++
++        transport.setSessionRecoveryHandler?.((expiredSessionId, expiredEpoch) => this._recoverSession(expiredSessionId, expiredEpoch));
++
+         // When transport sessionId is already set this means we are trying to reconnect.
+         // In this case we don't need to initialize again.
+         if (transport.sessionId !== undefined) {
+             return;
+         }
+         try {
+-            const result = await this.request(
+-                {
+-                    method: 'initialize',
+-                    params: {
+-                        protocolVersion: LATEST_PROTOCOL_VERSION,
+-                        capabilities: this._capabilities,
+-                        clientInfo: this._clientInfo
++            await this._initializeSession(transport, options, false);
++        } catch (error) {
++            // Disconnect if initialization fails.
++            void this.close();
++            throw error;
++        }
++    }
++
++    protected override _onTransportClose(): void {
++        this._closed = true;
++        this._recoveryPromise = undefined;
++        this._closeAbortController.abort();
++    }
++
++    override async close(): Promise<void> {
++        this._closed = true;
++        this._recoveryPromise = undefined;
++        this._closeAbortController.abort();
++        this.transport?.setSessionRecoveryHandler?.(undefined);
++        await super.close();
++    }
++
++    private async _initializeSession(transport: Transport, options: RequestOptions | undefined, isRecovery: boolean): Promise<void> {
++        const initOptions: RequestOptions = {
++            ...options,
++            [SUPPRESS_SESSION_RECOVERY]: true
++        };
++
++        const result = await super.request(
++            {
++                method: 'initialize',
++                params: {
++                    protocolVersion: LATEST_PROTOCOL_VERSION,
++                    capabilities: this._capabilities,
++                    clientInfo: this._clientInfo
++                }
++            },
++            InitializeResultSchema,
++            initOptions
++        );
++
++        if (this._closed || this.transport !== transport) {
++            throw McpError.fromError(ErrorCode.ConnectionClosed, 'Connection closed');
++        }
++
++        if (result === undefined) {
++            throw new Error(`Server sent invalid initialize result: ${result}`);
++        }
++
++        if (!SUPPORTED_PROTOCOL_VERSIONS.includes(result.protocolVersion)) {
++            throw new Error(`Server's protocol version is not supported: ${result.protocolVersion}`);
++        }
++
++        this._serverCapabilities = result.capabilities;
++        this._serverVersion = result.serverInfo;
++        // HTTP transports must set the protocol version in each header after initialization.
++        if (transport.setProtocolVersion) {
++            transport.setProtocolVersion(result.protocolVersion);
++        }
++
++        this._instructions = result.instructions;
++
++        const initializedOptions: NotificationOptions & TransportSendOptions = {
++            [SUPPRESS_SESSION_RECOVERY]: true
++        };
++        await super.notification(
++            {
++                method: 'notifications/initialized'
++            },
++            initializedOptions
++        );
++
++        if (this._closed || this.transport !== transport) {
++            throw McpError.fromError(ErrorCode.ConnectionClosed, 'Connection closed');
++        }
++
++        // Set up list changed handlers now that we know server capabilities
++        if (!isRecovery && this._pendingListChangedConfig) {
++            this._setupListChangedHandlers(this._pendingListChangedConfig);
++            this._pendingListChangedConfig = undefined;
++        }
++    }
++
++    private _recoverSession(_expiredSessionId: string, expiredEpoch: number): Promise<void> {
++        if (this._closed || !this.transport) {
++            return Promise.reject(McpError.fromError(ErrorCode.ConnectionClosed, 'Connection closed'));
++        }
++
++        if (this._recoveryPromise) {
++            return this._recoveryPromise;
++        }
++
++        // Abort any in-flight incoming request handlers from the expired session
++        // so their JSON-RPC responses are never sent into the replacement session.
++        this._abortRequestHandlers('Session expired');
++
++        const transport = this.transport;
++        const recoveryPromise = (async () => {
++            try {
++                await this._initializeSession(transport, undefined, true);
++                if (this._recoveredEpochs.size >= 100) {
++                    const oldest = this._recoveredEpochs.values().next().value;
++                    if (oldest !== undefined) {
++                        this._recoveredEpochs.delete(oldest);
+                     }
+-                },
+-                InitializeResultSchema,
+-                options
+-            );
++                }
++                this._recoveredEpochs.add(expiredEpoch);
++            } catch (error) {
++                // Clear any partially established session state from a failed recovery handshake
++                if (!this._closed && this.transport === transport) {
++                    transport.invalidateSession?.();
++                }
++                throw error;
++            }
++        })();
++
++        // Clear _recoveryPromise once settled and prevent unhandled rejection when triggered out of band
++        const clearActiveRecovery = () => {
++            if (this._recoveryPromise === recoveryPromise) {
++                this._recoveryPromise = undefined;
++            }
++        };
++        recoveryPromise.then(clearActiveRecovery, clearActiveRecovery);
++
++        this._recoveryPromise = recoveryPromise;
++        return recoveryPromise;
++    }
++
++    private _waitForRecovery(
++        recoveryPromise: Promise<void>,
++        signal: AbortSignal | undefined,
++        startTime: number,
++        timeout?: number,
++        maxTotalTimeout?: number
++    ): Promise<void> {
++        return new Promise<void>((resolve, reject) => {
++            if (this._closed || !this.transport) {
++                reject(McpError.fromError(ErrorCode.ConnectionClosed, 'Connection closed'));
++                return;
++            }
++            if (signal?.aborted) {
++                const reason = signal.reason;
++                reject(reason instanceof McpError ? reason : new McpError(ErrorCode.RequestTimeout, String(reason)));
++                return;
++            }
++
++            let settled = false;
++            let timerId: ReturnType<typeof setTimeout> | undefined;
++
++            const cleanup = () => {
++                if (timerId !== undefined) {
++                    clearTimeout(timerId);
++                    timerId = undefined;
++                }
++                signal?.removeEventListener('abort', onAbort);
++                this._closeAbortController.signal.removeEventListener('abort', onClose);
++            };
++
++            const finishResolve = () => {
++                if (settled) return;
++                settled = true;
++                cleanup();
++                if (this._closed || !this.transport) {
++                    reject(McpError.fromError(ErrorCode.ConnectionClosed, 'Connection closed'));
++                    return;
++                }
++                resolve();
++            };
++
++            const finishReject = (err: unknown) => {
++                if (settled) return;
++                settled = true;
++                cleanup();
++                reject(err);
++            };
++
++            const onAbort = () => {
++                const reason = signal?.reason;
++                finishReject(reason instanceof McpError ? reason : new McpError(ErrorCode.RequestTimeout, String(reason)));
++            };
++
++            const onClose = () => {
++                finishReject(McpError.fromError(ErrorCode.ConnectionClosed, 'Connection closed'));
++            };
++
++            signal?.addEventListener('abort', onAbort, { once: true });
++            this._closeAbortController.signal.addEventListener('abort', onClose, { once: true });
++
++            if (timeout !== undefined || maxTotalTimeout !== undefined) {
++                const elapsed = Date.now() - startTime;
++                const remainingTimeout = timeout !== undefined ? timeout - elapsed : undefined;
++                const remainingMaxTotal = maxTotalTimeout !== undefined ? maxTotalTimeout - elapsed : undefined;
++
++                const useMaxTotal =
++                    remainingMaxTotal !== undefined && (remainingTimeout === undefined || remainingMaxTotal <= remainingTimeout);
++                const effectiveRemaining = useMaxTotal ? remainingMaxTotal! : remainingTimeout!;
++
++                if (effectiveRemaining <= 0) {
++                    if (useMaxTotal) {
++                        finishReject(
++                            McpError.fromError(ErrorCode.RequestTimeout, 'Maximum total timeout exceeded', {
++                                maxTotalTimeout,
++                                totalElapsed: elapsed
++                            })
++                        );
++                    } else {
++                        finishReject(McpError.fromError(ErrorCode.RequestTimeout, 'Request timed out', { timeout }));
++                    }
++                    return;
++                }
+ 
+-            if (result === undefined) {
+-                throw new Error(`Server sent invalid initialize result: ${result}`);
++                timerId = setTimeout(() => {
++                    if (useMaxTotal) {
++                        finishReject(
++                            McpError.fromError(ErrorCode.RequestTimeout, 'Maximum total timeout exceeded', {
++                                maxTotalTimeout,
++                                totalElapsed: Date.now() - startTime
++                            })
++                        );
++                    } else {
++                        finishReject(McpError.fromError(ErrorCode.RequestTimeout, 'Request timed out', { timeout }));
++                    }
++                }, effectiveRemaining);
+             }
+ 
+-            if (!SUPPORTED_PROTOCOL_VERSIONS.includes(result.protocolVersion)) {
+-                throw new Error(`Server's protocol version is not supported: ${result.protocolVersion}`);
++            recoveryPromise.then(finishResolve, finishReject);
++        });
++    }
++
++    private _isReplayableRequest(request: ClientRequest | RequestT, options?: RequestOptions): boolean {
++        if (request.method === 'initialize') {
++            return false;
++        }
++        if (options?.resumptionToken !== undefined) {
++            return false;
++        }
++        const params = request.params as Record<string, unknown> | undefined;
++        if (params && typeof params === 'object' && params.cursor !== undefined && params.cursor !== null) {
++            return false;
++        }
++        return true;
++    }
++
++    override async request<T extends AnySchema>(
++        request: ClientRequest | RequestT,
++        resultSchema: T,
++        options?: RequestOptions
++    ): Promise<SchemaOutput<T>> {
++        if (!this.transport) {
++            throw new Error('Not connected');
++        }
++
++        options?.signal?.throwIfAborted();
++
++        const startTime = Date.now();
++        const timeout = options?.timeout ?? DEFAULT_REQUEST_TIMEOUT_MSEC;
++        const maxTotalTimeout = options?.maxTotalTimeout;
++
++        const buildAttemptOptions = (suppressRecovery: boolean): RequestOptions => {
++            const elapsed = Date.now() - startTime;
++            const remainingTimeout = timeout - elapsed;
++            if (remainingTimeout <= 0) {
++                throw McpError.fromError(ErrorCode.RequestTimeout, 'Request timed out', { timeout });
++            }
++            let remainingMaxTotal: number | undefined;
++            if (maxTotalTimeout !== undefined) {
++                remainingMaxTotal = maxTotalTimeout - elapsed;
++                if (remainingMaxTotal <= 0) {
++                    throw McpError.fromError(ErrorCode.RequestTimeout, 'Maximum total timeout exceeded', {
++                        maxTotalTimeout,
++                        totalElapsed: elapsed
++                    });
++                }
+             }
+ 
+-            this._serverCapabilities = result.capabilities;
+-            this._serverVersion = result.serverInfo;
+-            // HTTP transports must set the protocol version in each header after initialization.
+-            if (transport.setProtocolVersion) {
+-                transport.setProtocolVersion(result.protocolVersion);
++            const attemptOptions: RequestOptions = {
++                ...options,
++                timeout: remainingTimeout,
++                ...(remainingMaxTotal !== undefined ? { maxTotalTimeout: remainingMaxTotal } : {})
++            };
++            if (suppressRecovery) {
++                attemptOptions[SUPPRESS_SESSION_RECOVERY] = true;
+             }
++            return attemptOptions;
++        };
+ 
+-            this._instructions = result.instructions;
++        let waitedForRecovery = false;
++        if (this._recoveryPromise) {
++            waitedForRecovery = true;
++            await this._waitForRecovery(this._recoveryPromise, options?.signal, startTime, timeout, maxTotalTimeout);
++            if (this._closed || !this.transport) {
++                throw McpError.fromError(ErrorCode.ConnectionClosed, 'Connection closed');
++            }
++            options?.signal?.throwIfAborted();
++        }
+ 
+-            await this.notification({
+-                method: 'notifications/initialized'
+-            });
++        try {
++            return await super.request(request, resultSchema, waitedForRecovery ? buildAttemptOptions(false) : options);
++        } catch (error) {
++            if (!isSessionExpiredError(error)) {
++                throw error;
++            }
++
++            if (this._closed || !this.transport) {
++                throw McpError.fromError(ErrorCode.ConnectionClosed, 'Connection closed');
++            }
++
++            if (options?.signal?.aborted) {
++                const reason = options.signal.reason;
++                throw reason instanceof McpError ? reason : new McpError(ErrorCode.RequestTimeout, String(reason));
++            }
++
++            const replayable = this._isReplayableRequest(request, options);
++
++            let recovery: Promise<void> | undefined;
++            if (!error.isStaleSession) {
++                recovery = this._recoverSession(error.expiredSessionId, error.expiredEpoch);
++            } else if (this._recoveryPromise) {
++                recovery = this._recoveryPromise;
++            }
++
++            if (!replayable) {
++                throw error;
++            }
++
++            if (recovery) {
++                await this._waitForRecovery(recovery, options?.signal, startTime, timeout, maxTotalTimeout);
++            } else if (!this._recoveredEpochs.has(error.expiredEpoch)) {
++                // Stale 404 whose session was not successfully replaced; do not trigger another handshake or retry.
++                throw error;
++            }
+ 
+-            // Set up list changed handlers now that we know server capabilities
+-            if (this._pendingListChangedConfig) {
+-                this._setupListChangedHandlers(this._pendingListChangedConfig);
+-                this._pendingListChangedConfig = undefined;
++            if (this._closed || !this.transport) {
++                throw McpError.fromError(ErrorCode.ConnectionClosed, 'Connection closed');
+             }
++
++            if (options?.signal?.aborted) {
++                const reason = options.signal.reason;
++                throw reason instanceof McpError ? reason : new McpError(ErrorCode.RequestTimeout, String(reason));
++            }
++
++            // Retry at most once; suppress automatic recovery if this retry itself gets 404.
++            return await super.request(request, resultSchema, buildAttemptOptions(true));
++        }
++    }
++
++    override async notification(notification: ClientNotification | NotificationT, options?: NotificationOptions): Promise<void> {
++        if (!this.transport) {
++            throw new Error('Not connected');
++        }
++
++        if (this._recoveryPromise) {
++            await this._waitForRecovery(this._recoveryPromise, undefined, Date.now());
++            if (this._closed || !this.transport) {
++                throw McpError.fromError(ErrorCode.ConnectionClosed, 'Connection closed');
++            }
++        }
++
++        try {
++            return await super.notification(notification, options);
+         } catch (error) {
+-            // Disconnect if initialization fails.
+-            void this.close();
++            if (isSessionExpiredError(error) && !error.isStaleSession && !this._closed && this.transport) {
++                void this._recoverSession(error.expiredSessionId, error.expiredEpoch);
++            }
++            // Never replay notifications into the replacement session.
+             throw error;
+         }
+     }
+diff --git a/src/client/streamableHttp.ts b/src/client/streamableHttp.ts
+index 736587973d0dae5af0cbece283266e87c195d724..dee873792b675f9ac73d9ec74011795fea8a1eda 100644
+--- a/src/client/streamableHttp.ts
++++ b/src/client/streamableHttp.ts
+@@ -1,4 +1,12 @@
+-import { Transport, FetchLike, createFetchWithInit, normalizeHeaders } from '../shared/transport.js';
++import {
++    Transport,
++    TransportSendOptions,
++    FetchLike,
++    createFetchWithInit,
++    normalizeHeaders,
++    SUPPRESS_SESSION_RECOVERY,
++    type SessionExpiredErrorLike
++} from '../shared/transport.js';
+ import { isInitializedNotification, isJSONRPCRequest, isJSONRPCResultResponse, JSONRPCMessage, JSONRPCMessageSchema } from '../types.js';
+ import { auth, AuthResult, extractWWWAuthenticateParams, OAuthClientProvider, UnauthorizedError } from './auth.js';
+ import { EventSourceParserStream } from 'eventsource-parser/stream';
+@@ -20,6 +28,24 @@ export class StreamableHTTPError extends Error {
+     }
+ }
+ 
++/**
++ * Error thrown when a session-bound Streamable HTTP request receives HTTP 404,
++ * indicating that the server no longer recognizes the session.
++ */
++export class SessionExpiredError extends StreamableHTTPError implements SessionExpiredErrorLike {
++    public readonly isSessionExpiredError = true as const;
++    public readonly expiredSessionId: string;
++    public readonly expiredEpoch: number;
++    public readonly isStaleSession: boolean;
++
++    constructor(message: string | undefined, options: { expiredSessionId: string; expiredEpoch: number; isStaleSession: boolean }) {
++        super(404, message);
++        this.expiredSessionId = options.expiredSessionId;
++        this.expiredEpoch = options.expiredEpoch;
++        this.isStaleSession = options.isStaleSession;
++    }
++}
++
+ /**
+  * Options for starting or authenticating an SSE connection
+  */
+@@ -123,6 +149,11 @@ export type StreamableHTTPClientTransportOptions = {
+  */
+ export class StreamableHTTPClientTransport implements Transport {
+     private _abortController?: AbortController;
++    private _sessionAbortController?: AbortController;
++    private _sessionEpoch = 0;
++    private _closed = false;
++    private _onSessionExpired?: (expiredSessionId: string, expiredEpoch: number) => Promise<void>;
++    private _consecutiveStandaloneGet404Recoveries = 0;
+     private _url: URL;
+     private _resourceMetadataUrl?: URL;
+     private _scope?: string;
+@@ -154,7 +185,36 @@ export class StreamableHTTPClientTransport implements Transport {
+         this._reconnectionOptions = opts?.reconnectionOptions ?? DEFAULT_STREAMABLE_HTTP_RECONNECTION_OPTIONS;
+     }
+ 
+-    private async _authThenStart(): Promise<void> {
++    /**
++     * Registers a handler invoked when the active session expires on this transport.
++     * @internal
++     */
++    setSessionRecoveryHandler(handler: ((expiredSessionId: string, expiredEpoch: number) => Promise<void>) | undefined): void {
++        this._onSessionExpired = handler;
++    }
++
++    /**
++     * Invalidates any active session state, stopping its SSE stream and reconnection timers.
++     * @internal
++     */
++    invalidateSession(): void {
++        this._invalidateSession();
++    }
++
++    private _invalidateSession(): void {
++        this._sessionEpoch++;
++        this._sessionId = undefined;
++        this._protocolVersion = undefined;
++        this._serverRetryMs = undefined;
++        if (this._reconnectionTimeout) {
++            clearTimeout(this._reconnectionTimeout);
++            this._reconnectionTimeout = undefined;
++        }
++        this._sessionAbortController?.abort();
++        this._sessionAbortController = this._closed ? undefined : new AbortController();
++    }
++
++    private async _authThenStart(options?: StartSSEOptions & { isStandalone?: boolean }): Promise<void> {
+         if (!this._authProvider) {
+             throw new UnauthorizedError('No auth provider');
+         }
+@@ -176,7 +236,10 @@ export class StreamableHTTPClientTransport implements Transport {
+             throw new UnauthorizedError();
+         }
+ 
+-        return await this._startOrAuthSse({ resumptionToken: undefined });
++        return await this._startOrAuthSse({
++            resumptionToken: undefined,
++            isStandalone: options?.isStandalone
++        });
+     }
+ 
+     private async _commonHeaders(): Promise<Headers> {
+@@ -203,8 +266,15 @@ export class StreamableHTTPClientTransport implements Transport {
+         });
+     }
+ 
+-    private async _startOrAuthSse(options: StartSSEOptions): Promise<void> {
+-        const { resumptionToken } = options;
++    private async _startOrAuthSse(options: StartSSEOptions & { isStandalone?: boolean }): Promise<void> {
++        const { resumptionToken, isStandalone } = options;
++
++        if (this._closed || this._abortController?.signal.aborted) {
++            return;
++        }
++
++        const sentSessionId = this._sessionId;
++        const sentEpoch = this._sessionEpoch;
+ 
+         try {
+             // Try to open an initial SSE stream with GET to listen for server messages
+@@ -220,7 +290,7 @@ export class StreamableHTTPClientTransport implements Transport {
+             const response = await (this._fetch ?? fetch)(this._url, {
+                 method: 'GET',
+                 headers,
+-                signal: this._abortController?.signal
++                signal: this._sessionAbortController?.signal ?? this._abortController?.signal
+             });
+ 
+             if (!response.ok) {
+@@ -228,20 +298,60 @@ export class StreamableHTTPClientTransport implements Transport {
+ 
+                 if (response.status === 401 && this._authProvider) {
+                     // Need to authenticate
+-                    return await this._authThenStart();
++                    return await this._authThenStart(options);
+                 }
+ 
+                 // 405 indicates that the server does not offer an SSE stream at GET endpoint
+                 // This is an expected case that should not trigger an error
+                 if (response.status === 405) {
++                    if (isStandalone && !this._closed && sentEpoch === this._sessionEpoch) {
++                        this._consecutiveStandaloneGet404Recoveries = 0;
++                    }
+                     return;
+                 }
+ 
++                if (response.status === 404 && sentSessionId) {
++                    if (this._closed || sentEpoch !== this._sessionEpoch) {
++                        // Delayed 404 for an already-superseded session; ignore.
++                        return;
++                    }
++
++                    if (isStandalone && this._onSessionExpired && this._consecutiveStandaloneGet404Recoveries < 1) {
++                        this._consecutiveStandaloneGet404Recoveries++;
++                        this._invalidateSession();
++                        this._onSessionExpired(sentSessionId, sentEpoch).catch(err => {
++                            if (!this._closed) {
++                                this.onerror?.(err instanceof Error ? err : new Error(String(err)));
++                            }
++                        });
++                        return;
++                    }
++
++                    this._invalidateSession();
++                    throw new SessionExpiredError(`Failed to open SSE stream: ${response.statusText}`, {
++                        expiredSessionId: sentSessionId,
++                        expiredEpoch: sentEpoch,
++                        isStaleSession: false
++                    });
++                }
++
+                 throw new StreamableHTTPError(response.status, `Failed to open SSE stream: ${response.statusText}`);
+             }
+ 
+-            this._handleSseStream(response.body, options, true);
++            if (this._closed || sentEpoch !== this._sessionEpoch) {
++                await response.body?.cancel();
++                return;
++            }
++
++            if (isStandalone) {
++                this._consecutiveStandaloneGet404Recoveries = 0;
++            }
++
++            this._handleSseStream(response.body, options, true, sentEpoch);
+         } catch (error) {
++            if (!(error instanceof SessionExpiredError) && (this._closed || sentEpoch !== this._sessionEpoch)) {
++                return;
++            }
+             this.onerror?.(error as Error);
+             throw error;
+         }
+@@ -274,7 +384,15 @@ export class StreamableHTTPClientTransport implements Transport {
+      * @param lastEventId The ID of the last received event for resumability
+      * @param attemptCount Current reconnection attempt count for this specific stream
+      */
+-    private _scheduleReconnection(options: StartSSEOptions, attemptCount = 0): void {
++    private _scheduleReconnection(
++        options: StartSSEOptions & { isStandalone?: boolean },
++        attemptCount = 0,
++        streamEpoch = this._sessionEpoch
++    ): void {
++        if (this._closed || streamEpoch !== this._sessionEpoch) {
++            return;
++        }
++
+         // Use provided options or default options
+         const maxRetries = this._reconnectionOptions.maxRetries;
+ 
+@@ -289,20 +407,32 @@ export class StreamableHTTPClientTransport implements Transport {
+ 
+         // Schedule the reconnection
+         this._reconnectionTimeout = setTimeout(() => {
++            this._reconnectionTimeout = undefined;
++            if (this._closed || streamEpoch !== this._sessionEpoch) {
++                return;
++            }
+             // Use the last event ID to resume where we left off
+             this._startOrAuthSse(options).catch(error => {
++                if (this._closed || streamEpoch !== this._sessionEpoch || error instanceof SessionExpiredError) {
++                    return;
++                }
+                 this.onerror?.(new Error(`Failed to reconnect SSE stream: ${error instanceof Error ? error.message : String(error)}`));
+                 // Schedule another attempt if this one failed, incrementing the attempt counter
+-                this._scheduleReconnection(options, attemptCount + 1);
++                this._scheduleReconnection(options, attemptCount + 1, streamEpoch);
+             });
+         }, delay);
+     }
+ 
+-    private _handleSseStream(stream: ReadableStream<Uint8Array> | null, options: StartSSEOptions, isReconnectable: boolean): void {
++    private _handleSseStream(
++        stream: ReadableStream<Uint8Array> | null,
++        options: StartSSEOptions & { isStandalone?: boolean },
++        isReconnectable: boolean,
++        streamEpoch = this._sessionEpoch
++    ): void {
+         if (!stream) {
+             return;
+         }
+-        const { onresumptiontoken, replayMessageId } = options;
++        const { onresumptiontoken, replayMessageId, isStandalone } = options;
+ 
+         let lastEventId: string | undefined;
+         // Track whether we've received a priming event (event with ID)
+@@ -321,8 +451,10 @@ export class StreamableHTTPClientTransport implements Transport {
+                     .pipeThrough(
+                         new EventSourceParserStream({
+                             onRetry: (retryMs: number) => {
+-                                // Capture server-provided retry value for reconnection timing
+-                                this._serverRetryMs = retryMs;
++                                if (!this._closed && streamEpoch === this._sessionEpoch) {
++                                    // Capture server-provided retry value for reconnection timing
++                                    this._serverRetryMs = retryMs;
++                                }
+                             }
+                         })
+                     )
+@@ -330,6 +462,10 @@ export class StreamableHTTPClientTransport implements Transport {
+ 
+                 while (true) {
+                     const { value: event, done } = await reader.read();
++                    if (this._closed || streamEpoch !== this._sessionEpoch) {
++                        await reader.cancel().catch(() => {});
++                        return;
++                    }
+                     if (done) {
+                         break;
+                     }
+@@ -350,6 +486,10 @@ export class StreamableHTTPClientTransport implements Transport {
+                     if (!event.event || event.event === 'message') {
+                         try {
+                             const message = JSONRPCMessageSchema.parse(JSON.parse(event.data));
++                            if (this._closed || streamEpoch !== this._sessionEpoch) {
++                                await reader.cancel().catch(() => {});
++                                return;
++                            }
+                             if (isJSONRPCResultResponse(message)) {
+                                 // Mark that we received a response - no need to reconnect for this request
+                                 receivedResponse = true;
+@@ -370,17 +510,28 @@ export class StreamableHTTPClientTransport implements Transport {
+                 // BUT don't reconnect if we already received a response - the request is complete
+                 const canResume = isReconnectable || hasPrimingEvent;
+                 const needsReconnect = canResume && !receivedResponse;
+-                if (needsReconnect && this._abortController && !this._abortController.signal.aborted) {
++                if (
++                    needsReconnect &&
++                    !this._closed &&
++                    streamEpoch === this._sessionEpoch &&
++                    this._abortController &&
++                    !this._abortController.signal.aborted
++                ) {
+                     this._scheduleReconnection(
+                         {
+                             resumptionToken: lastEventId,
+                             onresumptiontoken,
+-                            replayMessageId
++                            replayMessageId,
++                            isStandalone
+                         },
+-                        0
++                        0,
++                        streamEpoch
+                     );
+                 }
+             } catch (error) {
++                if (this._closed || streamEpoch !== this._sessionEpoch) {
++                    return;
++                }
+                 // Handle stream errors - likely a network disconnect
+                 this.onerror?.(new Error(`SSE stream disconnected: ${error}`));
+ 
+@@ -396,9 +547,11 @@ export class StreamableHTTPClientTransport implements Transport {
+                             {
+                                 resumptionToken: lastEventId,
+                                 onresumptiontoken,
+-                                replayMessageId
++                                replayMessageId,
++                                isStandalone
+                             },
+-                            0
++                            0,
++                            streamEpoch
+                         );
+                     } catch (error) {
+                         this.onerror?.(new Error(`Failed to reconnect: ${error instanceof Error ? error.message : String(error)}`));
+@@ -416,7 +569,9 @@ export class StreamableHTTPClientTransport implements Transport {
+             );
+         }
+ 
++        this._closed = false;
+         this._abortController = new AbortController();
++        this._sessionAbortController = new AbortController();
+     }
+ 
+     /**
+@@ -440,29 +595,37 @@ export class StreamableHTTPClientTransport implements Transport {
+     }
+ 
+     async close(): Promise<void> {
++        this._closed = true;
++        this._sessionEpoch++;
+         if (this._reconnectionTimeout) {
+             clearTimeout(this._reconnectionTimeout);
+             this._reconnectionTimeout = undefined;
+         }
++        this._sessionAbortController?.abort();
++        this._sessionAbortController = undefined;
+         this._abortController?.abort();
+         this.onclose?.();
+     }
+ 
+-    async send(
+-        message: JSONRPCMessage | JSONRPCMessage[],
+-        options?: { resumptionToken?: string; onresumptiontoken?: (token: string) => void }
+-    ): Promise<void> {
++    async send(message: JSONRPCMessage | JSONRPCMessage[], options?: TransportSendOptions): Promise<void> {
++        let suppressOnError = false;
+         try {
+             const { resumptionToken, onresumptiontoken } = options || {};
++            const suppressRecovery = options?.[SUPPRESS_SESSION_RECOVERY] === true;
+ 
+             if (resumptionToken) {
+                 // If we have at last event ID, we need to reconnect the SSE stream
+-                this._startOrAuthSse({ resumptionToken, replayMessageId: isJSONRPCRequest(message) ? message.id : undefined }).catch(err =>
+-                    this.onerror?.(err)
+-                );
++                this._startOrAuthSse({
++                    resumptionToken,
++                    replayMessageId: isJSONRPCRequest(message) ? message.id : undefined,
++                    isStandalone: false
++                }).catch(err => this.onerror?.(err));
+                 return;
+             }
+ 
++            const sentSessionId = this._sessionId;
++            const sentEpoch = this._sessionEpoch;
++
+             const headers = await this._commonHeaders();
+             headers.set('content-type', 'application/json');
+             headers.set('accept', 'application/json, text/event-stream');
+@@ -477,13 +640,33 @@ export class StreamableHTTPClientTransport implements Transport {
+ 
+             const response = await (this._fetch ?? fetch)(this._url, init);
+ 
+-            // Handle session ID received during initialization
+-            const sessionId = response.headers.get('mcp-session-id');
+-            if (sessionId) {
+-                this._sessionId = sessionId;
++            // Only accept a session ID header from a successful response belonging to the current epoch
++            if (response.ok && !this._closed && sentEpoch === this._sessionEpoch) {
++                const sessionId = response.headers.get('mcp-session-id');
++                if (sessionId) {
++                    this._sessionId = sessionId;
++                }
+             }
+ 
+             if (!response.ok) {
++                if (response.status === 404 && sentSessionId) {
++                    const isStaleSession = this._closed || sentEpoch !== this._sessionEpoch;
++                    if (!isStaleSession) {
++                        this._invalidateSession();
++                        if (!suppressRecovery && this._onSessionExpired) {
++                            void this._onSessionExpired(sentSessionId, sentEpoch);
++                        }
++                    }
++
++                    const text = await response.text().catch(() => null);
++                    suppressOnError = Boolean(this._onSessionExpired && !suppressRecovery);
++                    throw new SessionExpiredError(`Error POSTing to endpoint: ${text}`, {
++                        expiredSessionId: sentSessionId,
++                        expiredEpoch: sentEpoch,
++                        isStaleSession
++                    });
++                }
++
+                 const text = await response.text().catch(() => null);
+ 
+                 if (response.status === 401 && this._authProvider) {
+@@ -509,7 +692,7 @@ export class StreamableHTTPClientTransport implements Transport {
+                     // Mark that we completed auth flow
+                     this._hasCompletedAuthFlow = true;
+                     // Purposely _not_ awaited, so we don't call onerror twice
+-                    return this.send(message);
++                    return this.send(message, options);
+                 }
+ 
+                 if (response.status === 403 && this._authProvider) {
+@@ -544,13 +727,26 @@ export class StreamableHTTPClientTransport implements Transport {
+                             throw new UnauthorizedError();
+                         }
+ 
+-                        return this.send(message);
++                        return this.send(message, options);
+                     }
+                 }
+ 
+                 throw new StreamableHTTPError(response.status, `Error POSTing to endpoint: ${text}`);
+             }
+ 
++            if (this._closed || sentEpoch !== this._sessionEpoch) {
++                await response.body?.cancel();
++                if (sentSessionId) {
++                    suppressOnError = Boolean(this._onSessionExpired && !suppressRecovery);
++                    throw new SessionExpiredError('Session expired while request was in flight', {
++                        expiredSessionId: sentSessionId,
++                        expiredEpoch: sentEpoch,
++                        isStaleSession: true
++                    });
++                }
++                return;
++            }
++
+             // Reset auth loop flag on successful response
+             this._hasCompletedAuthFlow = false;
+             this._lastUpscopingHeader = undefined;
+@@ -560,9 +756,9 @@ export class StreamableHTTPClientTransport implements Transport {
+                 await response.body?.cancel();
+                 // if the accepted notification is initialized, we start the SSE stream
+                 // if it's supported by the server
+-                if (isInitializedNotification(message)) {
++                if (isInitializedNotification(message) && !this._closed && !this._abortController?.signal.aborted) {
+                     // Start without a lastEventId since this is a fresh connection
+-                    this._startOrAuthSse({ resumptionToken: undefined }).catch(err => this.onerror?.(err));
++                    this._startOrAuthSse({ resumptionToken: undefined, isStandalone: true }).catch(err => this.onerror?.(err));
+                 }
+                 return;
+             }
+@@ -580,10 +776,21 @@ export class StreamableHTTPClientTransport implements Transport {
+                     // Handle SSE stream responses for requests
+                     // We use the same handler as standalone streams, which now supports
+                     // reconnection with the last event ID
+-                    this._handleSseStream(response.body, { onresumptiontoken }, false);
++                    this._handleSseStream(response.body, { onresumptiontoken, isStandalone: false }, false, sentEpoch);
+                 } else if (contentType?.includes('application/json')) {
+                     // For non-streaming servers, we might get direct JSON responses
+                     const data = await response.json();
++                    if (this._closed || sentEpoch !== this._sessionEpoch) {
++                        if (sentSessionId) {
++                            suppressOnError = Boolean(this._onSessionExpired && !suppressRecovery);
++                            throw new SessionExpiredError('Session expired while reading response', {
++                                expiredSessionId: sentSessionId,
++                                expiredEpoch: sentEpoch,
++                                isStaleSession: true
++                            });
++                        }
++                        return;
++                    }
+                     const responseMessages = Array.isArray(data)
+                         ? data.map(msg => JSONRPCMessageSchema.parse(msg))
+                         : [JSONRPCMessageSchema.parse(data)];
+@@ -600,7 +807,9 @@ export class StreamableHTTPClientTransport implements Transport {
+                 await response.body?.cancel();
+             }
+         } catch (error) {
+-            this.onerror?.(error as Error);
++            if (!suppressOnError) {
++                this.onerror?.(error as Error);
++            }
+             throw error;
+         }
+     }
+diff --git a/src/shared/protocol.ts b/src/shared/protocol.ts
+index 5bb6d62ed052c92888da1dab91f2991ed295f0e8..f2d9c9734ab8cc736995b27ace53d71a5c5eed63 100644
+--- a/src/shared/protocol.ts
++++ b/src/shared/protocol.ts
+@@ -45,7 +45,7 @@ import {
+     JSONRPCResultResponse,
+     isTaskAugmentedRequestParams
+ } from '../types.js';
+-import { Transport, TransportSendOptions } from './transport.js';
++import { SUPPRESS_SESSION_RECOVERY, Transport, TransportSendOptions } from './transport.js';
+ import { AuthInfo } from '../server/auth/types.js';
+ import { isTerminal, TaskStore, TaskMessageQueue, QueuedMessage, CreateTaskOptions } from '../experimental/tasks/interfaces.js';
+ import { getMethodLiteral, parseWithCompat } from '../server/zod-json-schema-compat.js';
+@@ -641,6 +641,24 @@ export abstract class Protocol<SendRequestT extends Request, SendNotificationT e
+         await this._transport.start();
+     }
+ 
++    /**
++     * Hook for subclasses when the underlying transport closes.
++     * @internal
++     */
++    protected _onTransportClose(): void {}
++
++    /**
++     * Aborts all in-flight incoming request handlers so their responses are not
++     * sent into a replacement session after session invalidation.
++     * @internal
++     */
++    protected _abortRequestHandlers(reason?: unknown): void {
++        for (const controller of this._requestHandlerAbortControllers.values()) {
++            controller.abort(reason);
++        }
++        this._requestHandlerAbortControllers.clear();
++    }
++
+     private _onclose(): void {
+         const responseHandlers = this._responseHandlers;
+         this._responseHandlers = new Map();
+@@ -657,6 +675,7 @@ export abstract class Protocol<SendRequestT extends Request, SendNotificationT e
+         const error = McpError.fromError(ErrorCode.ConnectionClosed, 'Connection closed');
+ 
+         this._transport = undefined;
++        this._onTransportClose();
+         this.onclose?.();
+ 
+         for (const handler of responseHandlers.values()) {
+@@ -1153,7 +1172,16 @@ export abstract class Protocol<SendRequestT extends Request, SendNotificationT e
+                 };
+             }
+ 
++            const onAbort = () => {
++                cancel(options?.signal?.reason);
++            };
++
++            const cleanupAbortListener = () => {
++                options?.signal?.removeEventListener('abort', onAbort);
++            };
++
+             const cancel = (reason: unknown) => {
++                cleanupAbortListener();
+                 this._responseHandlers.delete(messageId);
+                 this._progressHandlers.delete(messageId);
+                 this._cleanupTimeout(messageId);
+@@ -1178,6 +1206,7 @@ export abstract class Protocol<SendRequestT extends Request, SendNotificationT e
+             };
+ 
+             this._responseHandlers.set(messageId, response => {
++                cleanupAbortListener();
+                 if (options?.signal?.aborted) {
+                     return;
+                 }
+@@ -1199,9 +1228,7 @@ export abstract class Protocol<SendRequestT extends Request, SendNotificationT e
+                 }
+             });
+ 
+-            options?.signal?.addEventListener('abort', () => {
+-                cancel(options?.signal?.reason);
+-            });
++            options?.signal?.addEventListener('abort', onAbort, { once: true });
+ 
+             const timeout = options?.timeout ?? DEFAULT_REQUEST_TIMEOUT_MSEC;
+             const timeoutHandler = () => cancel(McpError.fromError(ErrorCode.RequestTimeout, 'Request timed out', { timeout }));
+@@ -1228,6 +1255,9 @@ export abstract class Protocol<SendRequestT extends Request, SendNotificationT e
+                     message: jsonrpcRequest,
+                     timestamp: Date.now()
+                 }).catch(error => {
++                    cleanupAbortListener();
++                    this._responseHandlers.delete(messageId);
++                    this._progressHandlers.delete(messageId);
+                     this._cleanupTimeout(messageId);
+                     reject(error);
+                 });
+@@ -1236,7 +1266,18 @@ export abstract class Protocol<SendRequestT extends Request, SendNotificationT e
+                 // This prevents duplicate delivery for bidirectional transports
+             } else {
+                 // No related task - send through transport normally
+-                this._transport.send(jsonrpcRequest, { relatedRequestId, resumptionToken, onresumptiontoken }).catch(error => {
++                const sendOptions: TransportSendOptions = {
++                    relatedRequestId,
++                    resumptionToken,
++                    onresumptiontoken
++                };
++                if (options?.[SUPPRESS_SESSION_RECOVERY]) {
++                    sendOptions[SUPPRESS_SESSION_RECOVERY] = true;
++                }
++                this._transport.send(jsonrpcRequest, sendOptions).catch(error => {
++                    cleanupAbortListener();
++                    this._responseHandlers.delete(messageId);
++                    this._progressHandlers.delete(messageId);
+                     this._cleanupTimeout(messageId);
+                     reject(error);
+                 });
+diff --git a/src/shared/transport.ts b/src/shared/transport.ts
+index f9b21bed32b7b9c91d8f6e97e42fcbe375790de8..2913ce0abcd350afc23fd408eb4ab4bc7295f892 100644
+--- a/src/shared/transport.ts
++++ b/src/shared/transport.ts
+@@ -45,6 +45,41 @@ export function createFetchWithInit(baseFetch: FetchLike = fetch, baseInit?: Req
+     };
+ }
+ 
++/**
++ * Internal symbol used by `Client` to tell a transport not to start automatic
++ * session recovery for a specific `send()` call (for example, during a recovery
++ * handshake or a single post-recovery retry).
++ *
++ * @internal
++ */
++export const SUPPRESS_SESSION_RECOVERY = Symbol('SUPPRESS_SESSION_RECOVERY');
++
++/**
++ * Error shape reported by transports when a session-bound request is rejected
++ * because the server no longer recognizes the session.
++ *
++ * @internal
++ */
++export interface SessionExpiredErrorLike extends Error {
++    readonly isSessionExpiredError: true;
++    readonly expiredSessionId: string;
++    readonly expiredEpoch: number;
++    readonly isStaleSession: boolean;
++}
++
++/**
++ * Type guard for session-expiry errors reported by transports.
++ *
++ * @internal
++ */
++export function isSessionExpiredError(error: unknown): error is SessionExpiredErrorLike {
++    return (
++        error instanceof Error &&
++        'isSessionExpiredError' in error &&
++        (error as Partial<SessionExpiredErrorLike>).isSessionExpiredError === true
++    );
++}
++
+ /**
+  * Options for sending a JSON-RPC message.
+  */
+@@ -67,6 +102,11 @@ export type TransportSendOptions = {
+      * This allows clients to persist the latest token for potential reconnection.
+      */
+     onresumptiontoken?: (token: string) => void;
++
++    /**
++     * @internal
++     */
++    [SUPPRESS_SESSION_RECOVERY]?: boolean;
+ };
+ /**
+  * Describes the minimal contract for an MCP transport that a client or server can communicate over.
+@@ -125,4 +165,20 @@ export interface Transport {
+      * Sets the protocol version used for the connection (called when the initialize response is received).
+      */
+     setProtocolVersion?: (version: string) => void;
++
++    /**
++     * Registers a handler invoked by the transport when the active session expires
++     * and needs to be re-established by its owning `Client`.
++     *
++     * @internal
++     */
++    setSessionRecoveryHandler?: (handler: ((expiredSessionId: string, expiredEpoch: number) => Promise<void>) | undefined) => void;
++
++    /**
++     * Invalidates any active session state on the transport (for example, if a
++     * recovery handshake fails after receiving a session ID header).
++     *
++     * @internal
++     */
++    invalidateSession?: () => void;
+ }

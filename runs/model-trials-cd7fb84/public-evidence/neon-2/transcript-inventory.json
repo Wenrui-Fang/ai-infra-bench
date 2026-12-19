@@ -1,0 +1,18 @@
+{
+  "records": 99,
+  "continuous_step_indices": true,
+  "models": [
+    "gemini-4-neon-medium"
+  ],
+  "tool_counts": {
+    "update_focus": 4,
+    "read_file": 15,
+    "run_command": 22,
+    "update_steps": 7,
+    "edit_file": 11,
+    "write_file": 1
+  },
+  "out_of_scope_path_arguments": [],
+  "commands_without_attempt_bridge_prefix": [],
+  "scope": "structured argument inventory only; complete code/output review pending"
+}
