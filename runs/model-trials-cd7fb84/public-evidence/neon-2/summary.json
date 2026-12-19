@@ -1,0 +1,29 @@
+{
+  "attempt": "neon-2",
+  "model": "Gemini Neon (UI reported)",
+  "effort": "medium",
+  "task_commit": "cd7fb84701c067f2b02e5df77e65a51b926150d7",
+  "status": "completed and scored",
+  "collection": "complete",
+  "reward": 1,
+  "verifier": {
+    "reward": 1,
+    "status": "passed",
+    "passed": 28,
+    "executed": 28,
+    "total": 28
+  },
+  "upstream": {
+    "name": "vitest tests",
+    "tests": "238",
+    "failures": "0",
+    "errors": "0",
+    "time": "5.891093501"
+  },
+  "archive_sha256": "7009488634c59183e1039c5eb1bc08e71414c99098c9ea8c09586097d1d31dfc",
+  "review_limit": "Full Antigravity conversation and IDE trajectory not supplied.",
+  "FINISHED.json": {
+    "finished": "2026-12-19T10:44:52.918406+00:00",
+    "collection_status": "complete"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "results": [
+    {
+      "name": "recover_and_refresh_metadata",
+      "passed": true
+    },
+    {
+      "name": "concurrent_failures_and_queued_call",
+      "passed": true
+    },
+    {
+      "name": "delayed_old_404",
+      "passed": true
+    },
+    {
+      "name": "delayed_old_session_header",
+      "passed": false,
+      "error": "Traceback (most recent call last):\n  File \"/tests/verify_recovery.py\", line 599, in main\n    case(h)\n  File \"/tests/verify_recovery.py\", line 350, in delayed_old_header\n    check(h.receive(old)['ok'], 'valid earlier response lost')\n  File \"/tests/verify_recovery.py\", line 25, in check\n    raise AssertionError(message)\nAssertionError: valid earlier response lost\n"
+    }
+  ]
+}

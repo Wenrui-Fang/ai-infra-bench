@@ -1,0 +1,21 @@
+{
+  "attempt": "gpt-1",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "task_commit": "cd7fb84701c067f2b02e5df77e65a51b926150d7",
+  "status": "tool authorization failure; no SDK command executed",
+  "cli-start.json": {
+    "started": "2026-12-19T09:34:12.224773+00:00",
+    "timeout_seconds": 3600,
+    "harness": "Codex CLI 0.174.0",
+    "requested_model": "gpt-6.1-sol",
+    "requested_effort": "high"
+  },
+  "cli-end.json": {
+    "finished": "2026-12-19T09:34:25.954621+00:00",
+    "status": "completed",
+    "exit_code": 0,
+    "evaluation_disposition": "infrastructure error: configured MCP tool blocked by missing tool approval; no SDK command executed; no score"
+  },
+  "private_cli_trajectory_sha256": "09a6f26ca15fcfdcfe894698a99c0e5ccb27baee51f8a32a5cbb65ba279c1ab9"
+}

@@ -1,0 +1,41 @@
+{
+  "attempt": "gpt-3",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "task_commit": "cd7fb84701c067f2b02e5df77e65a51b926150d7",
+  "status": "completed and scored",
+  "collection": "complete",
+  "reward": 0,
+  "verifier": {
+    "reward": 0,
+    "status": "behavior_failed",
+    "passed": 3,
+    "executed": 4,
+    "total": 28
+  },
+  "upstream": {
+    "name": "vitest tests",
+    "tests": "238",
+    "failures": "0",
+    "errors": "0",
+    "time": "5.915421087"
+  },
+  "archive_sha256": "51e01a5ce79b0bbb07d90a46725522e0b9547e49e17d0c433c0c8090c8bed809",
+  "cli-start.json": {
+    "started": "2026-12-19T10:01:06.246973+00:00",
+    "timeout_seconds": 3600,
+    "harness": "Codex CLI 0.174.0",
+    "requested_model": "gpt-6.1-sol",
+    "requested_effort": "high"
+  },
+  "cli-end.json": {
+    "finished": "2026-12-19T10:18:29.303221+00:00",
+    "status": "completed",
+    "exit_code": 0
+  },
+  "FINISHED.json": {
+    "finished": "2026-12-19T10:18:30.130926+00:00",
+    "collection_status": "complete"
+  },
+  "private_cli_trajectory_sha256": "b2b4e1897ecc676966359f4854ef02468c0f3dcb16a1ddfa39bc5d8bacbdd0af"
+}

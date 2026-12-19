@@ -1,0 +1,9 @@
+{
+  "results": [
+    {
+      "name": "recover_and_refresh_metadata",
+      "passed": false,
+      "error": "Traceback (most recent call last):\n  File \"/tests/verify_recovery.py\", line 599, in main\n    case(h)\n  File \"/tests/verify_recovery.py\", line 281, in recovery\n    h.good_call('after')\n  File \"/tests/verify_recovery.py\", line 248, in good_call\n    self.good_result(self.command('call', label=label), label)\n  File \"/tests/verify_recovery.py\", line 251, in good_result\n    check(result['ok'], f'call {label} failed: {result}')\n  File \"/tests/verify_recovery.py\", line 25, in check\n    raise AssertionError(message)\nAssertionError: call after failed: {'id': 3, 'ok': False, 'error': 'Error: Streamable HTTP error: Error POSTing to endpoint: {\"jsonrpc\": \"2.0\", \"id\": null, \"error\": {\"code\": -32000, \"message\": \"Session not found\"}}', 'code': 404}\n"
+    }
+  ]
+}

@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="238" failures="0" errors="0" time="5.845753088">
+    <testsuite name="test/client/index.test.ts" timestamp="2026-12-19T10:31:25.216Z" hostname="ff7e464f3cd6" tests="68" failures="0" errors="0" skipped="0" time="3.809976211">
+        <testcase classname="test/client/index.test.ts" name="Zod v4 &gt; should typecheck" time="0.005841041">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="Zod v3 &gt; should typecheck" time="0.002214167">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should initialize with matching protocol version" time="0.007081167">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should initialize with supported older protocol version" time="0.001099875">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should reject unsupported protocol version" time="0.002361">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should connect new client to old, supported server version" time="0.003762166">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should negotiate version when client is old, and newer server supports its version" time="0.001401875">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should throw when client is old, and server doesn&apos;t support its version" time="0.002524375">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should respect server capabilities" time="0.003406791">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should respect client notification capabilities" time="0.00261425">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should respect server notification capabilities" time="0.002151833">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should only allow setRequestHandler for declared capabilities" time="0.000523291">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should allow setRequestHandler for declared elicitation capability" time="0.000673041">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should accept form-mode elicitation request when client advertises empty elicitation object (back-compat)" time="0.010511625">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should reject form-mode elicitation when client only supports URL mode" time="0.001407958">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should reject missing-mode elicitation when client only supports URL mode" time="0.001325416">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should reject URL-mode elicitation when client only supports form mode" time="0.001025833">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should apply defaults for form-mode elicitation when applyDefaults is enabled" time="0.00382725">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should handle client cancelling a request" time="0.00134875">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should handle request timeout" time="0.002497542">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should handle tool list changed notification with auto refresh" time="1.005656626">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should handle tool list changed notification with manual refresh" time="0.105128209">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should handle prompt list changed notification with auto refresh" time="1.010117793">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should handle resource list changed notification with auto refresh" time="1.009724042">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should handle multiple list changed handlers configured together" time="0.106060834">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should not activate listChanged handler when server does not advertise capability" time="0.106647667">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should activate listChanged handler when server advertises capability" time="0.104443958">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should not activate any handlers when server has no listChanged capabilities" time="0.105148625">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should handle partial listChanged capability support" time="0.105774541">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="outputSchema validation &gt; should validate structuredContent against outputSchema" time="0.011269458">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="outputSchema validation &gt; should throw error when structuredContent does not match schema" time="0.005588916">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="outputSchema validation &gt; should throw error when tool with outputSchema returns no structuredContent" time="0.00352825">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="outputSchema validation &gt; should handle tools without outputSchema normally" time="0.002030667">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="outputSchema validation &gt; should handle complex JSON schema validation" time="0.0094175">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="outputSchema validation &gt; should fail validation with additional properties when not allowed" time="0.002827375">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="Task-based execution &gt; Client calling server &gt; should create task on server via tool call" time="0.010327833">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="Task-based execution &gt; Client calling server &gt; should query task status from server using getTask" time="0.001405917">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="Task-based execution &gt; Client calling server &gt; should query task result from server using getTaskResult" time="0.003372083">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="Task-based execution &gt; Client calling server &gt; should query task list from server using listTasks" time="0.003205042">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="Task-based execution &gt; Server calling client &gt; should create task on client via server elicitation" time="0.002054209">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="Task-based execution &gt; Server calling client &gt; should query task status from client using getTask" time="0.003554708">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="Task-based execution &gt; Server calling client &gt; should query task result from client using getTaskResult" time="0.001315708">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="Task-based execution &gt; Server calling client &gt; should query task list from client using listTasks" time="0.002423042">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="Task-based execution &gt; should list tasks from server with pagination" time="0.002221333">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="Task-based execution &gt; Error scenarios &gt; should throw error when querying non-existent task from server" time="0.000913208">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="Task-based execution &gt; Error scenarios &gt; should throw error when querying result of non-existent task from server" time="0.000593417">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="Task-based execution &gt; Error scenarios &gt; should throw error when server queries non-existent task from client" time="0.000634">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should respect server task capabilities" time="0.00242025">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should expose requestStream() method for streaming responses" time="0.000773875">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should expose callToolStream() method for streaming tool calls" time="0.000623709">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="should validate structured output in callToolStream()" time="0.001579334">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="callToolStream() should yield error when structuredContent does not match schema" time="0.002226333">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="callToolStream() should yield error when tool with outputSchema returns no structuredContent" time="0.002303875">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="callToolStream() should handle tools without outputSchema normally" time="0.001124959">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="callToolStream() should handle complex JSON schema validation" time="0.002274709">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="callToolStream() should yield error with additional properties when not allowed" time="0.001342666">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="callToolStream() should not validate structuredContent when isError is true" time="0.001582833">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="getSupportedElicitationModes &gt; should support nothing when capabilities are undefined" time="0.000086083">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="getSupportedElicitationModes &gt; should default to form mode when capabilities are an empty object" time="0.000052166">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="getSupportedElicitationModes &gt; should support form mode when form is explicitly declared" time="0.000065125">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="getSupportedElicitationModes &gt; should support url mode when url is explicitly declared" time="0.000053">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="getSupportedElicitationModes &gt; should support both modes when both are explicitly declared" time="0.000046">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="getSupportedElicitationModes &gt; should support form mode when form declares applyDefaults" time="0.000041042">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="Client sampling validation with tools &gt; should validate array content with tool_use when request includes tools" time="0.001702416">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="Client sampling validation with tools &gt; should validate single content when request includes tools" time="0.000674958">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="Client sampling validation with tools &gt; should validate single content when request has no tools" time="0.000847208">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="Client sampling validation with tools &gt; should reject array content when request has no tools" time="0.001136792">
+        </testcase>
+        <testcase classname="test/client/index.test.ts" name="Client sampling validation with tools &gt; should validate array content when request includes toolChoice" time="0.001100458">
+        </testcase>
+    </testsuite>
+    <testsuite name="test/client/streamableHttp.test.ts" timestamp="2026-12-19T10:31:25.227Z" hostname="ff7e464f3cd6" tests="38" failures="0" errors="0" skipped="0" time="0.275769209">
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; should send JSON-RPC messages via POST" time="0.044466666">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; should send batch messages" time="0.0018245">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; should store session ID received during initialization" time="0.002182333">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; should terminate session with DELETE request" time="0.001442084">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; should handle 405 response when server doesn&apos;t support session termination" time="0.001311166">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; should handle 404 response when session expires" time="0.001392292">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; should handle non-streaming JSON response" time="0.002074958">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; should attempt initial GET connection and handle 405 gracefully" time="0.001627333">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; should handle successful initial GET connection for SSE" time="0.058630666">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; should handle multiple concurrent SSE streams" time="0.104318167">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; should support custom reconnection options" time="0.000452958">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; should pass lastEventId when reconnecting" time="0.001768583">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; should throw error when invalid content-type is received" time="0.001186041">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; uses custom fetch implementation if provided" time="0.001073625">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; should always send specified custom headers" time="0.000859084">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; should always send specified custom headers (Headers class)" time="0.001332">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; should always send specified custom headers (array of tuples)" time="0.000329916">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; should have exponential backoff with configurable maxRetries" time="0.000417416">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; attempts auth flow on 401 during POST request" time="0.007279875">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; attempts upscoping on 403 with WWW-Authenticate header" time="0.002320916">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; prevents infinite upscoping on repeated 403" time="0.001493375">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; Reconnection Logic &gt; should reconnect a GET-initiated notification stream that fails" time="0.005857042">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; Reconnection Logic &gt; should NOT reconnect a POST-initiated stream that fails" time="0.001547042">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; Reconnection Logic &gt; should reconnect a POST-initiated stream after receiving a priming event" time="0.002233791">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; Reconnection Logic &gt; should NOT reconnect a POST stream when response was received" time="0.00207675">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; Reconnection Logic &gt; should not attempt reconnection after close() is called" time="0.001957584">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; Reconnection Logic &gt; should not throw JSON parse error on priming events with empty data" time="0.00131375">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; invalidates all credentials on InvalidClientError during auth" time="0.0058595">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; invalidates all credentials on UnauthorizedClientError during auth" time="0.001356708">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; invalidates tokens on InvalidGrantError during auth" time="0.0018055">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; custom fetch in auth code paths &gt; uses custom fetch during auth flow on 401 - no global fetch fallback" time="0.003546834">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; custom fetch in auth code paths &gt; uses custom fetch in finishAuth method - no global fetch fallback" time="0.001593083">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; SSE retry field handling &gt; should use server-provided retry value for reconnection delay" time="0.001917541">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; SSE retry field handling &gt; should fall back to exponential backoff when no server retry value" time="0.000338458">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; SSE retry field handling &gt; should reconnect on graceful stream close" time="0.001470791">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; Reconnection Logic with maxRetries 0 &gt; should not schedule any reconnection attempts when maxRetries is 0" time="0.001073208">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; Reconnection Logic with maxRetries 0 &gt; should schedule reconnection when maxRetries is greater than 0" time="0.000304708">
+        </testcase>
+        <testcase classname="test/client/streamableHttp.test.ts" name="StreamableHTTPClientTransport &gt; prevent infinite recursion when server returns 401 after successful auth &gt; should throw error when server returns 401 after successful auth" time="0.00135325">
+        </testcase>
+    </testsuite>
+    <testsuite name="test/shared/protocol.test.ts" timestamp="2026-12-19T10:31:25.231Z" hostname="ff7e464f3cd6" tests="132" failures="0" errors="0" skipped="0" time="1.760007668">
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; should throw a timeout error if the request exceeds the timeout" time="0.003690459">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; should invoke onclose when the connection is closed" time="0.000956833">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; should not overwrite existing hooks when connecting transports" time="0.001468292">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; _meta preservation with onprogress &gt; should preserve existing _meta when adding progressToken" time="0.003767417">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; _meta preservation with onprogress &gt; should create _meta with progressToken when no _meta exists" time="0.001269542">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; _meta preservation with onprogress &gt; should not modify _meta when onprogress is not provided" time="0.00133075">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; _meta preservation with onprogress &gt; should handle params being undefined with onprogress" time="0.001294084">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; progress notification timeout behavior &gt; should not reset timeout when resetTimeoutOnProgress is false" time="0.007703875">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; progress notification timeout behavior &gt; should reset timeout when progress notification is received" time="0.003698625">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; progress notification timeout behavior &gt; should respect maxTotalTimeout" time="0.004078416">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; progress notification timeout behavior &gt; should timeout if no progress received within timeout period" time="0.000700041">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; progress notification timeout behavior &gt; should handle multiple progress notifications correctly" time="0.002475417">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; progress notification timeout behavior &gt; should handle progress notifications with message field" time="0.003048">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; Debounced Notifications &gt; should NOT debounce a notification that has parameters" time="0.003843833">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; Debounced Notifications &gt; should NOT debounce a notification that has a relatedRequestId" time="0.00048175">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; Debounced Notifications &gt; should clear pending debounced notifications on connection close" time="0.002241625">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; Debounced Notifications &gt; should debounce multiple synchronous calls when params property is omitted" time="0.000272625">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; Debounced Notifications &gt; should debounce calls when params is explicitly undefined" time="0.00035875">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; Debounced Notifications &gt; should send non-debounced notifications immediately and multiple times" time="0.000330167">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; Debounced Notifications &gt; should not debounce any notifications if the option is not provided" time="0.000098333">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="protocol tests &gt; Debounced Notifications &gt; should handle sequential batches of debounced notifications correctly" time="0.000165334">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="InMemoryTaskMessageQueue &gt; enqueue/dequeue maintains FIFO order &gt; should maintain FIFO order for multiple messages" time="0.000374459">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="InMemoryTaskMessageQueue &gt; enqueue/dequeue maintains FIFO order &gt; should return undefined when dequeuing from empty queue" time="0.000040917">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="InMemoryTaskMessageQueue &gt; dequeueAll operation &gt; should return all messages in FIFO order" time="0.000166416">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="InMemoryTaskMessageQueue &gt; dequeueAll operation &gt; should return empty array for empty queue" time="0.000042041">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="InMemoryTaskMessageQueue &gt; dequeueAll operation &gt; should clear queue after dequeueAll" time="0.000058208">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="mergeCapabilities &gt; should merge client capabilities" time="0.000126167">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="mergeCapabilities &gt; should merge server capabilities" time="0.000207292">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="mergeCapabilities &gt; should override existing values with additional values" time="0.00004525">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="mergeCapabilities &gt; should handle empty objects" time="0.000060708">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; request with task metadata &gt; should include task parameters at top level" time="0.000606125">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; request with task metadata &gt; should preserve existing _meta and add task parameters at top level" time="0.0003335">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; request with task metadata &gt; should return Promise for task-augmented request" time="0.000190166">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; relatedTask metadata &gt; should inject relatedTask metadata into _meta field" time="0.010854834">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; relatedTask metadata &gt; should work with notification method" time="0.000392083">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; task metadata combination &gt; should combine task, relatedTask, and progress metadata" time="0.011336">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; task status transitions &gt; should be handled by tool implementors, not protocol layer" time="0.000216709">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; task status transitions &gt; should handle requests with task creation parameters in top-level task field" time="0.011677833">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; listTasks &gt; should handle tasks/list requests and return tasks from TaskStore" time="0.006739459">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; listTasks &gt; should handle tasks/list requests with cursor for pagination" time="0.002304458">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; listTasks &gt; should handle tasks/list requests with empty results" time="0.001950042">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; listTasks &gt; should return error for invalid cursor" time="0.010724833">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; listTasks &gt; should call listTasks method from client side" time="0.012476875">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; listTasks &gt; should call listTasks with cursor from client side" time="0.011119625">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; cancelTask &gt; should handle tasks/cancel requests and update task status to cancelled" time="0.002107292">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; cancelTask &gt; should return error with code -32602 when task does not exist" time="0.011822584">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; cancelTask &gt; should return error with code -32602 when trying to cancel a task in terminal status" time="0.009754583">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; cancelTask &gt; should call cancelTask method from client side" time="0.002346834">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; task status notifications &gt; should call getTask after updateTaskStatus to enable notification sending" time="0.056346751">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; task metadata handling &gt; should NOT include related-task metadata in tasks/get response" time="0.052171875">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; task metadata handling &gt; should NOT include related-task metadata in tasks/list response" time="0.050859333">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; task metadata handling &gt; should NOT include related-task metadata in tasks/cancel response" time="0.05586225">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; task metadata handling &gt; should include related-task metadata in tasks/result response" time="0.051282375">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Task-based execution &gt; task metadata handling &gt; should propagate related-task metadata to handler sendRequest and sendNotification" time="0.104520833">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Request Cancellation vs Task Cancellation &gt; notifications/cancelled behavior &gt; should abort request handler when notifications/cancelled is received" time="0.172294667">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Request Cancellation vs Task Cancellation &gt; notifications/cancelled behavior &gt; should NOT automatically cancel associated tasks when notifications/cancelled is received" time="0.013554875">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Request Cancellation vs Task Cancellation &gt; tasks/cancel behavior &gt; should cancel task independently of request cancellation" time="0.012038667">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Request Cancellation vs Task Cancellation &gt; tasks/cancel behavior &gt; should reject cancellation of terminal tasks" time="0.012314209">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Request Cancellation vs Task Cancellation &gt; tasks/cancel behavior &gt; should return error when task not found" time="0.0111655">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Request Cancellation vs Task Cancellation &gt; separation of concerns &gt; should allow request cancellation without affecting task" time="0.013119583">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Request Cancellation vs Task Cancellation &gt; separation of concerns &gt; should allow task cancellation without affecting request" time="0.104904417">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Progress notification support for tasks &gt; should maintain progress token association after CreateTaskResult is returned" time="0.014982834">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Progress notification support for tasks &gt; should stop progress notifications when task reaches terminal status (completed)" time="0.07081275">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Progress notification support for tasks &gt; should stop progress notifications when task reaches terminal status (failed)" time="0.027699">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Progress notification support for tasks &gt; should stop progress notifications when task is cancelled" time="0.027667708">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Progress notification support for tasks &gt; should use the same progressToken throughout task lifetime" time="0.003454792">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Progress notification support for tasks &gt; should maintain progressToken throughout task lifetime" time="0.000617584">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Progress notification support for tasks &gt; should support progress notifications with task-augmented requests" time="0.013252708">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Progress notification support for tasks &gt; should continue progress notifications after CreateTaskResult" time="0.023954958">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Capability negotiation for tasks &gt; should use empty objects for capability fields" time="0.000643458">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Capability negotiation for tasks &gt; should include list and cancel in server capabilities" time="0.000372042">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Capability negotiation for tasks &gt; should include list and cancel in client capabilities" time="0.000194541">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message interception for task-related notifications &gt; should queue notifications with io.modelcontextprotocol/related-task metadata" time="0.001085">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message interception for task-related notifications &gt; should not queue notifications without related-task metadata" time="0.000478042">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message interception for task-related notifications &gt; should propagate queue overflow errors without failing the task" time="0.002575333">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message interception for task-related notifications &gt; should extract task ID correctly from metadata" time="0.000574959">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message interception for task-related notifications &gt; should preserve message order when queuing multiple notifications" time="0.000921333">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message interception for task-related requests &gt; should queue requests with io.modelcontextprotocol/related-task metadata" time="0.001176959">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message interception for task-related requests &gt; should not queue requests without related-task metadata" time="0.00042225">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message interception for task-related requests &gt; should store request resolver for response routing" time="0.000612666">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message interception for task-related requests &gt; should route responses to side-channeled requests" time="0.056584292">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message interception for task-related requests &gt; should log error when resolver is missing for side-channeled request" time="0.10658275">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message interception for task-related requests &gt; should propagate queue overflow errors for requests without failing the task" time="0.005362">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message Interception &gt; messages with relatedTask metadata are queued &gt; should queue notifications with relatedTask metadata" time="0.00069475">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message Interception &gt; messages with relatedTask metadata are queued &gt; should queue requests with relatedTask metadata" time="0.000775">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message Interception &gt; server queues responses/errors for task-related requests &gt; should queue response when handling a request with relatedTask metadata" time="0.052328375">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message Interception &gt; server queues responses/errors for task-related requests &gt; should queue error when handling a request with relatedTask metadata that throws" time="0.054331334">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message Interception &gt; server queues responses/errors for task-related requests &gt; should queue MethodNotFound error for unknown method with relatedTask metadata" time="0.053583083">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message Interception &gt; server queues responses/errors for task-related requests &gt; should send response normally when request has no relatedTask metadata" time="0.053753458">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message Interception &gt; messages without metadata bypass the queue &gt; should not queue notifications without relatedTask metadata" time="0.001169125">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message Interception &gt; messages without metadata bypass the queue &gt; should not queue requests without relatedTask metadata" time="0.001347333">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message Interception &gt; task ID extraction from metadata &gt; should extract correct task ID from relatedTask metadata for notifications" time="0.001141084">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message Interception &gt; task ID extraction from metadata &gt; should extract correct task ID from relatedTask metadata for requests" time="0.001318333">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message Interception &gt; task ID extraction from metadata &gt; should handle multiple messages for different task IDs" time="0.000999708">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message Interception &gt; queue creation on first message &gt; should queue messages for a task" time="0.00070625">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message Interception &gt; queue creation on first message &gt; should queue multiple messages for the same task" time="0.000681459">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message Interception &gt; queue creation on first message &gt; should queue messages for different tasks separately" time="0.000546">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message Interception &gt; metadata preservation in queued messages &gt; should preserve relatedTask metadata in queued notification" time="0.000564875">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message Interception &gt; metadata preservation in queued messages &gt; should preserve relatedTask metadata in queued request" time="0.000898792">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Message Interception &gt; metadata preservation in queued messages &gt; should preserve existing _meta fields when adding relatedTask" time="0.000665208">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Queue lifecycle management &gt; queue cleanup on task completion &gt; should clear queue when task reaches completed status" time="0.000909042">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Queue lifecycle management &gt; queue cleanup on task completion &gt; should clear queue after delivering messages on tasks/result for completed task" time="0.054255">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Queue lifecycle management &gt; queue cleanup on task cancellation &gt; should clear queue when task is cancelled" time="0.055991666">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Queue lifecycle management &gt; queue cleanup on task cancellation &gt; should reject pending request resolvers when task is cancelled" time="0.053374375">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Queue lifecycle management &gt; queue cleanup on task failure &gt; should clear queue when task reaches failed status" time="0.001607833">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Queue lifecycle management &gt; queue cleanup on task failure &gt; should reject pending request resolvers when task fails" time="0.001391875">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Queue lifecycle management &gt; resolver rejection on cleanup &gt; should reject all pending request resolvers when queue is cleared" time="0.001681458">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Queue lifecycle management &gt; resolver rejection on cleanup &gt; should clean up resolver mappings when rejecting requests" time="0.001655875">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="requestStream() method &gt; should yield result immediately for non-task requests" time="0.017072375">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="requestStream() method &gt; should yield error message on request failure" time="0.014261541">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="requestStream() method &gt; should handle cancellation via AbortSignal" time="0.001640959">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="requestStream() method &gt; Error responses &gt; should yield error as terminal message for server error response" time="0.014913334">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="requestStream() method &gt; Error responses &gt; should yield error as terminal message for timeout" time="0.002766416">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="requestStream() method &gt; Error responses &gt; should yield error as terminal message for cancellation" time="0.000568084">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="requestStream() method &gt; Error responses &gt; should not yield any messages after error message" time="0.025815458">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="requestStream() method &gt; Error responses &gt; should yield error as terminal message for task failure" time="0.034261208">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="requestStream() method &gt; Error responses &gt; should yield error as terminal message for network error" time="0.001198458">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="requestStream() method &gt; Error responses &gt; should ensure error is always the final message" time="0.011296125">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Error handling for missing resolvers &gt; Response routing with missing resolvers &gt; should log error for unknown request ID without throwing" time="0.000851792">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Error handling for missing resolvers &gt; Response routing with missing resolvers &gt; should continue processing after missing resolver error" time="0.000603042">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Error handling for missing resolvers &gt; Task cancellation with missing resolvers &gt; should log error when resolver is missing during cleanup" time="0.000511292">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Error handling for missing resolvers &gt; Task cancellation with missing resolvers &gt; should handle cleanup gracefully when resolver exists" time="0.000567542">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Error handling for missing resolvers &gt; Task cancellation with missing resolvers &gt; should handle mixed messages during cleanup" time="0.000642292">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Error handling for missing resolvers &gt; Side-channeled request error handling &gt; should log error when response handler is missing for side-channeled request" time="0.000347375">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Error handling for missing resolvers &gt; Error handling does not throw exceptions &gt; should not throw when processing response with missing resolver" time="0.000809">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Error handling for missing resolvers &gt; Error handling does not throw exceptions &gt; should not throw during task cleanup with missing resolvers" time="0.000592459">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Error handling for missing resolvers &gt; Error message routing &gt; should route error messages to resolvers correctly" time="0.000559041">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Error handling for missing resolvers &gt; Error message routing &gt; should log error for unknown request ID in error messages" time="0.000533084">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Error handling for missing resolvers &gt; Error message routing &gt; should handle error messages with data field" time="0.000464792">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Error handling for missing resolvers &gt; Error message routing &gt; should not throw when processing error with missing resolver" time="0.000351042">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Error handling for missing resolvers &gt; Response and error message routing integration &gt; should handle mixed response and error messages in queue" time="0.000591541">
+        </testcase>
+        <testcase classname="test/shared/protocol.test.ts" name="Error handling for missing resolvers &gt; Response and error message routing integration &gt; should maintain FIFO order when processing responses and errors" time="0.000429833">
+        </testcase>
+    </testsuite>
+</testsuites>

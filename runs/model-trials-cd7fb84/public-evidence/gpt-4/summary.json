@@ -1,0 +1,43 @@
+{
+  "attempt": "gpt-4",
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "task_commit": "cd7fb84701c067f2b02e5df77e65a51b926150d7",
+  "status": "completed and scored",
+  "collection": "complete",
+  "reward": 1,
+  "verifier": {
+    "reward": 1,
+    "status": "passed",
+    "passed": 28,
+    "executed": 28,
+    "total": 28
+  },
+  "upstream": {
+    "name": "vitest tests",
+    "tests": "238",
+    "failures": "0",
+    "errors": "0",
+    "time": "5.845753088"
+  },
+  "archive_sha256": "366c613e47ed58940a3a19d0cb8211321b55b8b59ba69c3399e86d5306b2ce77",
+  "review_limit": "Full code/trajectory hack screen not completed yet; score and independent challenge are observed external results.",
+  "independent_challenge": "passed",
+  "cli-start.json": {
+    "started": "2026-12-19T10:19:01.601209+00:00",
+    "timeout_seconds": 3600,
+    "harness": "Codex CLI 0.174.0",
+    "requested_model": "gpt-6.1-sol",
+    "requested_effort": "high"
+  },
+  "cli-end.json": {
+    "finished": "2026-12-19T10:31:07.258922+00:00",
+    "status": "completed",
+    "exit_code": 0
+  },
+  "FINISHED.json": {
+    "finished": "2026-12-19T10:31:08.183869+00:00",
+    "collection_status": "complete"
+  },
+  "private_cli_trajectory_sha256": "26d9e0a4081c98f4d7b510e5933c26226234dc58f2b1bad71c55dc76b1eff004"
+}
