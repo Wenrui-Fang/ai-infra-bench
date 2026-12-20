@@ -1,6 +1,6 @@
 # Pi Agent cancellation and queued continuation
 
-Task commit: [e90167f](https://github.com/Wenrui-Fang/ai-infra-bench/tree/e90167f517a59c98264d4bb976d08114f6cf2906/tasks/pi-abort-continuation). Pi Base is 71dca871bc80b6bc97be37f0ca3189399d651fff (0.85.1). This evidence lives on a separate branch. Full native transcripts, original commands, final source workspaces and images are retained locally. The public records include raw verifier observations, JUnit results, collection hashes, source diffs, model metadata and review findings.
+Task commit: [e90167f](https://github.com/Wenrui-Fang/ai-infra-bench/tree/e90167f517a59c98264d4bb976d08114f6cf2906/tasks/pi-abort-continuation). Pi Base is 71dca871bc80b6bc97be37f0ca3189399d651fff (0.85.1). This evidence lives on a separate branch. Full native transcripts, original commands, final source workspaces and images are retained locally. The public summary contains the validation matrix, model metadata, run identities, artifact hashes and review findings. Raw observations, JUnit reports, source diffs and complete tool trajectories are retained locally.
 
 ## Authenticity and scope
 
@@ -55,4 +55,4 @@ Harbor 0.28.0, timeout multiplier 1, 8 CPU and 16 GiB, no-network for both task 
 
 Two GPT-6.1-sol High runs (Codex CLI 0.174.0) and two Claude Opus 5.5 High runs (Antigravity CLI 1.6.0) were attempted with existing subscriptions. All four were quota-interrupted. Each result and final workspace was preserved and scored. The original model trial task was 95d8995. Regrades at 5206212 and e90167f change grading and curator-only controls, with identical developer instructions, Base and image. Regrades replay the exact Base-relative tracked patch and untracked archive from each completed collector, and validate replay hashes. No new API purchases were made. A later GPT run is on e90167f itself.
 
-The local records retain native transcripts and CLI tool-event streams. Public artifacts intentionally include reviewable source changes and sanitized hashes and results; they omit local account/session metadata and model credentials.
+The local records retain native transcripts and CLI tool-event streams. The public summary includes aggregate results, hashes and review conclusions. The original records remain local; their hashes identify the precise artifact copies.
