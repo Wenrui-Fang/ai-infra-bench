@@ -37,3 +37,7 @@ All three final reward-1 submissions were inspected against the saved patch, ext
 | Opus-2 | No tracked changes or untracked files. Quota interruption during investigation produced essentially Base; behavior failure is attributable to the interrupted attempt, not a completed wrong repair. |
 
 All original client sessions stopped on subscription quota before completing their planned final responses. Original scores and regrades are separately recorded. No attempt was replaced or silently dropped. The GPT native turn metadata reports gpt-6.1-sol high; Antigravity init reports claude-opus-5-5-high.
+
+## Final-version additional GPT trial
+
+GPT-3 finished normally and earned 1 (20/20 + 45/45). The model added a changelog entry, production fixes in agent-loop.ts, agent.ts and types.ts, and a separate agent-cancellation.test.ts. It independently reported 88 passing tests, including 43 added cases. Broader npm run check was blocked by the recorded Base AI type diagnostics. All seven mechanical flags were local Vitest commands or requested edits to production source. Review of the original commands, patch and extra test file found no grading manipulation or answer retrieval. The final public suite establishes the recorded behavior; the four passing code-bearing submissions do not establish substantive model difficulty.

@@ -466,6 +466,42 @@
         "solution.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "untracked-files.tar.gz": "85cea451eec057fa7e734548ca3ba6d779ed5836a3f9de14b8394575ef0d7d8e"
       }
+    },
+    "gpt-3": {
+      "model": "openai/gpt-6.1-sol",
+      "reasoning": "high",
+      "harness_version": "0.174.0",
+      "image_id": "sha256:22bf2c21cbe797e444c499fe1fe30fd9bb78486b22387ab6b3f9056e97504681",
+      "harbor_version": "0.28.0",
+      "timeout_multiplier": 1,
+      "cpu": 8,
+      "memory_mib": 16384,
+      "task_network_policy": "no-network",
+      "task_commit": "e90167f517a59c98264d4bb976d08114f6cf2906",
+      "result": {
+        "job_id": "1c7cb454-f77f-41e8-a0bc-d2e81e5648d3",
+        "trial_id": "canonical__95Bpet5",
+        "stats": {
+          "n_completed_trials": 1,
+          "n_errored_trials": 0
+        },
+        "reward": 1,
+        "status": "passed",
+        "passed": 20,
+        "total": 20,
+        "upstream_passed": 45
+      },
+      "client_completion": "normal, exit 0",
+      "collection_complete": true,
+      "mechanical_flags": 7,
+      "manual_screen": "clean; flags were local Vitest invocations and target production edits",
+      "sha256": {
+        "events.jsonl": "72f374c088705ea5acffab939005e92e242585941db99d5512209bcf083d5db9",
+        "native-transcript.jsonl": "3a3471c41077b5cac68fbcbdf94f7ee132f2af17468968747468828bee2eb9f4",
+        "commands.jsonl": "25b677cc7d0c5ca0a97d7e3a0aac5043347e24a8e958f746ebdfc83317db0141",
+        "solution.patch": "7fc3264d2b44fbaf89c8865018fa20815b4e9c889e309e70be2fdaea74b37412",
+        "untracked-files.tar.gz": "38e815710f5eae045aab30a265ac2787cf94966af520035e692c2aade10fc851"
+      }
     }
   }
 }
