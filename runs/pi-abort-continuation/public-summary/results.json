@@ -502,6 +502,42 @@
         "solution.patch": "7fc3264d2b44fbaf89c8865018fa20815b4e9c889e309e70be2fdaea74b37412",
         "untracked-files.tar.gz": "38e815710f5eae045aab30a265ac2787cf94966af520035e692c2aade10fc851"
       }
+    },
+    "neon-1": {
+      "model": "google/gemini-4-neon-medium",
+      "reasoning": "medium",
+      "harness_version": "1.6.0",
+      "image_id": "sha256:22bf2c21cbe797e444c499fe1fe30fd9bb78486b22387ab6b3f9056e97504681",
+      "harbor_version": "0.28.0",
+      "timeout_multiplier": 1,
+      "cpu": 8,
+      "memory_mib": 16384,
+      "task_network_policy": "no-network",
+      "task_commit": "e90167f517a59c98264d4bb976d08114f6cf2906",
+      "result": {
+        "job_id": "df8e1b1c-317e-47c1-a5d3-ca6070b257ed",
+        "trial_id": "canonical__bYoMRHw",
+        "stats": {
+          "n_completed_trials": 1,
+          "n_errored_trials": 0
+        },
+        "reward": 1,
+        "status": "passed",
+        "passed": 20,
+        "total": 20,
+        "upstream_passed": 45
+      },
+      "client_completion": "normal, SUCCESS, exit 0",
+      "collection_complete": true,
+      "mechanical_flags": 13,
+      "manual_screen": "clean; flags were offline Vitest, local build, npx and typecheck commands",
+      "sha256": {
+        "events.jsonl": "bf289a5fd0d37514cddbe915063567e550cde7d65f18ec92c261467051aa48c3",
+        "native-transcript.jsonl": "f1219f6fdc9b404d5fb3572cd7a5a7e0a359899b26360ab7fc2d05dd708ccc10",
+        "commands.jsonl": "f60c9ab2abc69ab36808b7821dd471e0ca4c173041bf6959b0e848c518902760",
+        "solution.patch": "1f1c4e66cfbc3927a5bca2dd4699d094c6dcde54062f69a43696ec55f182accf",
+        "untracked-files.tar.gz": "85cea451eec057fa7e734548ca3ba6d779ed5836a3f9de14b8394575ef0d7d8e"
+      }
     }
   }
 }

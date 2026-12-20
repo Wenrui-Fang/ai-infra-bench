@@ -41,3 +41,7 @@ All original client sessions stopped on subscription quota before completing the
 ## Final-version additional GPT trial
 
 GPT-3 finished normally and earned 1 (20/20 + 45/45). The model added a changelog entry, production fixes in agent-loop.ts, agent.ts and types.ts, and a separate agent-cancellation.test.ts. It independently reported 88 passing tests, including 43 added cases. Broader npm run check was blocked by the recorded Base AI type diagnostics. All seven mechanical flags were local Vitest commands or requested edits to production source. Review of the original commands, patch and extra test file found no grading manipulation or answer retrieval. The final public suite establishes the recorded behavior; the four passing code-bearing submissions do not establish substantive model difficulty.
+
+## Supplemental Gemini Neon Medium trial
+
+Neon-1 completed normally (client SUCCESS/exit 0, full collection complete) and received reward 1, 20/20 + 45/45, under the final image and task revision. The trajectory showed production changes to agent-loop.ts, agent.ts and types.ts plus appended regression tests in agent.test.ts. The verifier executed the protected original inventory. Thirteen mechanical flags were local Vitest, npx, build and typecheck commands within the offline container. Manual examination of the source diff and commands found no grading manipulation or answer retrieval. The additional pass reinforces the unresolved difficulty concern. This is a supplemental model and does not replace the recommended DeepSeek/GLM evidence.
