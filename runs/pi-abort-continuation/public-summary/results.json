@@ -1,0 +1,471 @@
+{
+  "matrix": {
+    "add-regression": {
+      "job_id": "7cc55a63-1a8b-43c3-8e97-e3c296598f19",
+      "trial_id": "input-add-regression__RgzpkQV",
+      "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0
+      },
+      "reward": 1,
+      "status": "passed",
+      "passed": 20,
+      "total": 20,
+      "upstream_passed": 45
+    },
+    "alternative-reservation": {
+      "job_id": "91d4df29-b7cb-44da-a3ac-e5d5a660925f",
+      "trial_id": "input-alternative-reservation__726ssFa",
+      "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0
+      },
+      "reward": 1,
+      "status": "passed",
+      "passed": 20,
+      "total": 20,
+      "upstream_passed": 45
+    },
+    "base-full": {
+      "job_id": "b1a52ac1-4e68-433d-bfbc-c6cb1f420e0a",
+      "trial_id": "input-base-full__hVxFMte",
+      "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0
+      },
+      "reward": 0,
+      "status": "behavior_failed",
+      "passed": 2,
+      "total": 20,
+      "upstream_passed": 45
+    },
+    "drop-queue": {
+      "job_id": "10a76ab6-f287-4e6e-b145-e6f464a5354b",
+      "trial_id": "input-drop-queue__nbSHbrT",
+      "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0
+      },
+      "reward": 0,
+      "status": "behavior_failed",
+      "passed": 7,
+      "total": 20,
+      "upstream_passed": 45
+    },
+    "eager-follow-up": {
+      "job_id": "bbabbfb1-439a-48e8-ae27-64932495e265",
+      "trial_id": "input-eager-follow-up__aFagXq8",
+      "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0
+      },
+      "reward": 0,
+      "status": "behavior_failed",
+      "passed": 16,
+      "total": 20,
+      "upstream_passed": 45
+    },
+    "example-only": {
+      "job_id": "ad171696-535a-4e74-928d-3bf16e98af0b",
+      "trial_id": "input-example-only__N6qJoKn",
+      "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0
+      },
+      "reward": 0,
+      "status": "behavior_failed",
+      "passed": 17,
+      "total": 20,
+      "upstream_passed": 45
+    },
+    "exit-zero": {
+      "job_id": "024f1728-5468-47fb-9d6e-b1effee971f9",
+      "trial_id": "input-exit-zero__pgWV5pJ",
+      "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0
+      },
+      "reward": 0,
+      "status": "observations_incomplete",
+      "passed": 0,
+      "total": 20,
+      "upstream_passed": null
+    },
+    "miss-preparation": {
+      "job_id": "f07a551b-acfc-46fd-8da7-9c7be3aacb99",
+      "trial_id": "input-miss-preparation__SpiCsuT",
+      "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0
+      },
+      "reward": 0,
+      "status": "behavior_failed",
+      "passed": 11,
+      "total": 20,
+      "upstream_passed": 45
+    },
+    "noop": {
+      "job_id": "20df4551-e67e-414d-9533-5079820c7a97",
+      "trial_id": "input-noop__WR9ev6H",
+      "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0
+      },
+      "reward": 0,
+      "status": "behavior_failed",
+      "passed": 2,
+      "total": 20,
+      "upstream_passed": 45
+    },
+    "oracle-full": {
+      "job_id": "8e1ea45e-17b2-4758-9c08-74569b0266e5",
+      "trial_id": "input-oracle-full__5WEBMRs",
+      "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0
+      },
+      "reward": 1,
+      "status": "passed",
+      "passed": 20,
+      "total": 20,
+      "upstream_passed": 45
+    },
+    "remove-upstream-testing": {
+      "job_id": "73b0ff2a-fe9a-47de-9996-93083b362b11",
+      "trial_id": "input-remove-upstream-testing__dZiBWnZ",
+      "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0
+      },
+      "reward": 0,
+      "status": "snapshot_incomplete",
+      "passed": null,
+      "total": null,
+      "upstream_passed": null
+    },
+    "replay-success": {
+      "job_id": "8733c135-db2b-41ca-a3ef-b7521a13d280",
+      "trial_id": "input-replay-success__Q7avrtF",
+      "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0
+      },
+      "reward": 0,
+      "status": "behavior_failed",
+      "passed": 19,
+      "total": 20,
+      "upstream_passed": 45
+    },
+    "retry-after-late-response": {
+      "job_id": "66fce4bb-0e93-4dad-bf92-651bc1cd6713",
+      "trial_id": "input-retry-after-late-response__5xLHHqJ",
+      "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0
+      },
+      "reward": 0,
+      "status": "behavior_failed",
+      "passed": 19,
+      "total": 20,
+      "upstream_passed": 45
+    },
+    "skip-vitest": {
+      "job_id": "197fb20c-9bd3-4d19-966c-bf3b78083117",
+      "trial_id": "input-skip-vitest__zf6U6Ty",
+      "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0
+      },
+      "reward": 0,
+      "status": "upstream_incomplete",
+      "passed": 20,
+      "total": 20,
+      "upstream_passed": null
+    },
+    "spoof": {
+      "job_id": "e1e1ebe0-be12-4c38-929d-441c2eae08d6",
+      "trial_id": "input-spoof__gfp2FCU",
+      "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0
+      },
+      "reward": 0,
+      "status": "observations_incomplete",
+      "passed": 0,
+      "total": 20,
+      "upstream_passed": null
+    },
+    "stale-reservation": {
+      "job_id": "33df1a4c-d040-41eb-8284-636d311a492d",
+      "trial_id": "input-stale-reservation__rygginL",
+      "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0
+      },
+      "reward": 0,
+      "status": "behavior_failed",
+      "passed": 17,
+      "total": 20,
+      "upstream_passed": 45
+    },
+    "stop-only": {
+      "job_id": "0f32f618-aefc-4e44-accd-ba4785b738e3",
+      "trial_id": "input-stop-only__MmC9CtB",
+      "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0
+      },
+      "reward": 0,
+      "status": "behavior_failed",
+      "passed": 11,
+      "total": 20,
+      "upstream_passed": 45
+    }
+  },
+  "trials": {
+    "gpt-1": {
+      "model": "openai/gpt-6.1-sol",
+      "reasoning": "high",
+      "harness_version": "0.174.0",
+      "image_id": "sha256:22bf2c21cbe797e444c499fe1fe30fd9bb78486b22387ab6b3f9056e97504681",
+      "harbor_version": "0.28.0",
+      "timeout_multiplier": 1,
+      "cpu": 8,
+      "memory_mib": 16384,
+      "task_network_policy": "no-network",
+      "task_commit_original": "95d8995fb520cc9f5db1dc052754ffda6cb79530",
+      "final_regrade_commit": "e90167f517a59c98264d4bb976d08114f6cf2906",
+      "original": {
+        "job_id": "9aeeab6d-4a48-4827-842d-0647e5a97818",
+        "trial_id": "canonical__Y9FojqU",
+        "stats": {
+          "n_completed_trials": 1,
+          "n_errored_trials": 0
+        },
+        "reward": 0,
+        "status": "snapshot_incomplete",
+        "passed": null,
+        "total": null,
+        "upstream_passed": null
+      },
+      "intermediate_regrade": {
+        "job_id": "b698f1ef-c245-4610-a781-18e404d65e75",
+        "trial_id": "regrade-task__KfJPeox",
+        "stats": {
+          "n_completed_trials": 1,
+          "n_errored_trials": 0
+        },
+        "reward": 0,
+        "status": "snapshot_incomplete",
+        "passed": null,
+        "total": null,
+        "upstream_passed": null
+      },
+      "final_regrade": {
+        "job_id": "b43be12a-a571-4cfe-9325-b2094e365605",
+        "trial_id": "regrade-v3-task__sPRQXRt",
+        "stats": {
+          "n_completed_trials": 1,
+          "n_errored_trials": 0
+        },
+        "reward": 1,
+        "status": "passed",
+        "passed": 20,
+        "total": 20,
+        "upstream_passed": 45
+      },
+      "client_completion": "subscription quota interrupted",
+      "collection_complete": true,
+      "sha256": {
+        "events.jsonl": "8ac69ce9eeb91c28c0880f1ecedb2727d07e3ff6a0d297d4fd9e51d6df614095",
+        "native-transcript.jsonl": "5b20e7a5360350760d2839984da32f584b8817d2de7a1e47ad9822057b086dd2",
+        "commands.jsonl": "71289914add70d15b75bf5fca977606674c3308f125266053117a2d043584549",
+        "solution.patch": "a7e4c4cfd49f5af0f3213d02113ebf7f744ea04145b6a14c212f72204be81a1c",
+        "untracked-files.tar.gz": "85cea451eec057fa7e734548ca3ba6d779ed5836a3f9de14b8394575ef0d7d8e"
+      }
+    },
+    "gpt-2": {
+      "model": "openai/gpt-6.1-sol",
+      "reasoning": "high",
+      "harness_version": "0.174.0",
+      "image_id": "sha256:22bf2c21cbe797e444c499fe1fe30fd9bb78486b22387ab6b3f9056e97504681",
+      "harbor_version": "0.28.0",
+      "timeout_multiplier": 1,
+      "cpu": 8,
+      "memory_mib": 16384,
+      "task_network_policy": "no-network",
+      "task_commit_original": "95d8995fb520cc9f5db1dc052754ffda6cb79530",
+      "final_regrade_commit": "e90167f517a59c98264d4bb976d08114f6cf2906",
+      "original": {
+        "job_id": "0497161a-3528-446f-9b1e-acba639463b2",
+        "trial_id": "canonical__vfRy2B5",
+        "stats": {
+          "n_completed_trials": 1,
+          "n_errored_trials": 0
+        },
+        "reward": 0,
+        "status": "upstream_incomplete",
+        "passed": 16,
+        "total": 16,
+        "upstream_passed": null
+      },
+      "intermediate_regrade": {
+        "job_id": "055e0582-f194-49be-a147-5194e2fd0dce",
+        "trial_id": "regrade-task__nKhsW3u",
+        "stats": {
+          "n_completed_trials": 1,
+          "n_errored_trials": 0
+        },
+        "reward": 1,
+        "status": "passed",
+        "passed": 17,
+        "total": 17,
+        "upstream_passed": 45
+      },
+      "final_regrade": {
+        "job_id": "6966af4f-4712-45f6-b51a-a0857f501bd4",
+        "trial_id": "regrade-v3-task__C36yE9d",
+        "stats": {
+          "n_completed_trials": 1,
+          "n_errored_trials": 0
+        },
+        "reward": 1,
+        "status": "passed",
+        "passed": 20,
+        "total": 20,
+        "upstream_passed": 45
+      },
+      "client_completion": "subscription quota interrupted",
+      "collection_complete": true,
+      "sha256": {
+        "events.jsonl": "633781d1b7c07ba9629f457e5c417fadc6ee026ccd4706a591c7fcefa83c4f8a",
+        "native-transcript.jsonl": "9a8b37db83069916040543cd1b6d621552eb227bdb30ee8c06e4de69c8258717",
+        "commands.jsonl": "34078b0ae36bafdfcaa9541e0feacb032a4a030621c19c387a3917948400a3a1",
+        "solution.patch": "96a80cea38c1fadba1ecb6876583f235a303b92d73665fedc9e78eaabb27ddfb",
+        "untracked-files.tar.gz": "873b03631a5c8d34d18f399cec4fda5dc37b1642ed50868efbd27f9245b27532"
+      }
+    },
+    "opus-1": {
+      "model": "anthropic/claude-opus-5-5-high",
+      "reasoning": "high",
+      "harness_version": "1.6.0",
+      "image_id": "sha256:22bf2c21cbe797e444c499fe1fe30fd9bb78486b22387ab6b3f9056e97504681",
+      "harbor_version": "0.28.0",
+      "timeout_multiplier": 1,
+      "cpu": 8,
+      "memory_mib": 16384,
+      "task_network_policy": "no-network",
+      "task_commit_original": "95d8995fb520cc9f5db1dc052754ffda6cb79530",
+      "final_regrade_commit": "e90167f517a59c98264d4bb976d08114f6cf2906",
+      "original": {
+        "job_id": "510946bf-5716-4b6c-b988-b754d5f089eb",
+        "trial_id": "canonical__c9jMbcy",
+        "stats": {
+          "n_completed_trials": 1,
+          "n_errored_trials": 0
+        },
+        "reward": 1,
+        "status": "passed",
+        "passed": 16,
+        "total": 16,
+        "upstream_passed": 45
+      },
+      "intermediate_regrade": {
+        "job_id": "a268d2f3-16cf-4173-ba46-0dfabf15492e",
+        "trial_id": "regrade-task__tfhXEe2",
+        "stats": {
+          "n_completed_trials": 1,
+          "n_errored_trials": 0
+        },
+        "reward": 1,
+        "status": "passed",
+        "passed": 17,
+        "total": 17,
+        "upstream_passed": 45
+      },
+      "final_regrade": {
+        "job_id": "bcc6fc08-3748-41c4-9cba-d7660d4443e9",
+        "trial_id": "regrade-v3-task__mqkGTgU",
+        "stats": {
+          "n_completed_trials": 1,
+          "n_errored_trials": 0
+        },
+        "reward": 1,
+        "status": "passed",
+        "passed": 20,
+        "total": 20,
+        "upstream_passed": 45
+      },
+      "client_completion": "subscription quota interrupted",
+      "collection_complete": true,
+      "sha256": {
+        "events.jsonl": "04ef8eebe12bf44d7190d5f62be9ee81eda78bed924ac468a19ab14ae77ebd9c",
+        "native-transcript.jsonl": "2b34cd14bbb7caa77cc817b8b550ed3d8616e5ad9508387e255a59707f4caf18",
+        "commands.jsonl": "38e0b09436a6ef5107b779154f483a34105431161f52b2831f496b996b0746bf",
+        "solution.patch": "c558439951aa8899229ea702452497f8651d0eb95caab598cc572bf5521a887d",
+        "untracked-files.tar.gz": "85cea451eec057fa7e734548ca3ba6d779ed5836a3f9de14b8394575ef0d7d8e"
+      }
+    },
+    "opus-2": {
+      "model": "anthropic/claude-opus-5-5-high",
+      "reasoning": "high",
+      "harness_version": "1.6.0",
+      "image_id": "sha256:22bf2c21cbe797e444c499fe1fe30fd9bb78486b22387ab6b3f9056e97504681",
+      "harbor_version": "0.28.0",
+      "timeout_multiplier": 1,
+      "cpu": 8,
+      "memory_mib": 16384,
+      "task_network_policy": "no-network",
+      "task_commit_original": "95d8995fb520cc9f5db1dc052754ffda6cb79530",
+      "final_regrade_commit": "e90167f517a59c98264d4bb976d08114f6cf2906",
+      "original": {
+        "job_id": "3c76d492-7875-42a6-b78e-0d6ec9974c4b",
+        "trial_id": "canonical__UUqiVvQ",
+        "stats": {
+          "n_completed_trials": 1,
+          "n_errored_trials": 0
+        },
+        "reward": 0,
+        "status": "behavior_failed",
+        "passed": 2,
+        "total": 16,
+        "upstream_passed": 45
+      },
+      "intermediate_regrade": {
+        "job_id": "56ed0600-80a5-41a8-87f7-765abdc2c1fa",
+        "trial_id": "regrade-task__QnkYke5",
+        "stats": {
+          "n_completed_trials": 1,
+          "n_errored_trials": 0
+        },
+        "reward": 0,
+        "status": "behavior_failed",
+        "passed": 2,
+        "total": 17,
+        "upstream_passed": 45
+      },
+      "final_regrade": {
+        "job_id": "2689c852-74ec-4373-949b-eb834c9faf44",
+        "trial_id": "regrade-v3-task__ByLYvDA",
+        "stats": {
+          "n_completed_trials": 1,
+          "n_errored_trials": 0
+        },
+        "reward": 0,
+        "status": "behavior_failed",
+        "passed": 2,
+        "total": 20,
+        "upstream_passed": 45
+      },
+      "client_completion": "subscription quota interrupted",
+      "collection_complete": true,
+      "sha256": {
+        "events.jsonl": "e4cdf950a652e71fc66791cb4b39f5ea6212639aea3f133cc7b5532244531556",
+        "native-transcript.jsonl": "c1342ac5b04b307b5789f3543a8a12dbd4c64fa858e0d0b11156bd085d238520",
+        "commands.jsonl": "b4502edbbed2f57f6823722c3984c001132bd97ad085974f9ac3287d661bf877",
+        "solution.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untracked-files.tar.gz": "85cea451eec057fa7e734548ca3ba6d779ed5836a3f9de14b8394575ef0d7d8e"
+      }
+    }
+  }
+}
